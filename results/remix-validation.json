@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-11-24T06:29:19.951882+00:00",
+  "compiler": "0.8.24",
+  "evmVersion": "paris",
+  "optimizerRuns": 200,
+  "contracts": [
+    "CampusToken",
+    "RewardStore"
+  ],
+  "result": "Compilation succeeded. ABI and runtime bytecode match the Hardhat artifacts, excluding source metadata.",
+  "scope": "Local solc validation of the Remix bundle; no Remix UI or MetaMask interaction was automated."
+}
