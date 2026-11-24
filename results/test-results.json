@@ -1,0 +1,98 @@
+{
+  "network": "hardhat",
+  "generatedAt": "2026-11-24T06:26:40.930Z",
+  "nodeVersion": "v24.16.0",
+  "hardhatVersion": "2.28.0",
+  "stats": {
+    "suites": 3,
+    "tests": 16,
+    "passes": 16,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-24T06:26:38.369Z",
+    "end": "2026-11-24T06:26:40.927Z",
+    "duration": 2558
+  },
+  "tests": [
+    {
+      "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles starts with capped, zero-supply CRT and explicit admin roles",
+      "state": "passed",
+      "durationMs": 44
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles rewards attendance and emits an audit event",
+      "state": "passed",
+      "durationMs": 53
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles allows students to transfer ERC-20 tokens",
+      "state": "passed",
+      "durationMs": 32
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles rejects minting by users without REWARDER_ROLE",
+      "state": "passed",
+      "durationMs": 7
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles rejects invalid reward arguments",
+      "state": "passed",
+      "durationMs": 14
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles caps the maximum supply",
+      "state": "passed",
+      "durationMs": 7
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles pauses minting and transfers until authorized unpause",
+      "state": "passed",
+      "durationMs": 29
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions restricts product management to the manager",
+      "state": "passed",
+      "durationMs": 14
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions rejects invalid products and unknown item IDs",
+      "state": "passed",
+      "durationMs": 27
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions requires ERC-20 allowance before a redemption",
+      "state": "passed",
+      "durationMs": 11
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions debits tokens, reduces stock, and emits redemption event",
+      "state": "passed",
+      "durationMs": 30
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions rejects out-of-stock and zero-quantity redemptions",
+      "state": "passed",
+      "durationMs": 23
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions rejects inactive items, allows restock and price changes",
+      "state": "passed",
+      "durationMs": 26
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions pauses only store purchases with authorized manager",
+      "state": "passed",
+      "durationMs": 23
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions prevents redemption while CRT itself is paused",
+      "state": "passed",
+      "durationMs": 10
+    },
+    {
+      "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions allows manager to withdraw spent token treasury",
+      "state": "passed",
+      "durationMs": 22
+    }
+  ]
+}

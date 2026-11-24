@@ -1,0 +1,9 @@
+{
+  "chainId": 1337,
+  "tokenAddress": "0x5bdB8a73F967A034e16f3199c2a7C8d6a79A4CF7",
+  "storeAddress": "0xDD6EbF786a79cFE68d221b710Da6cC97f76772C6",
+  "admin": "0x44Db043f488c7A97E8Fccc5bcc8ABf347d9a2006",
+  "deployBlock": 7,
+  "rpcUrl": "http://127.0.0.1:7545",
+  "createdAt": "2026-11-24T06:29:21.591Z"
+}

@@ -1,0 +1,14 @@
+node_modules/
+artifacts/
+cache/
+coverage/
+coverage.json
+dist/
+~$*
+.env
+frontend/deployment.previous.json
+*.log
+.DS_Store
+*.pem
+*.key
+# Keep measured gas reports and test results as submission evidence.

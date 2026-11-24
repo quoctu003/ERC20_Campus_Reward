@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="DS441 Team 9 - ERC20 Campus Reward Program" />
+  <title>Campus Rewards · Team 9</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/ethers@6.14.0/dist/ethers.umd.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="glow glow-one"></div><div class="glow glow-two"></div>
+  <header class="topbar wrap">
+    <div class="brand"><span class="brand-icon">✦</span><div><strong>Campus<span class="accent">Rewards</span></strong><small>ERC-20 · DS441 · TEAM 09</small></div></div>
+    <div class="top-actions"><span class="network-chip" id="networkState">Not connected</span><button class="btn ghost" id="switchNetwork">Select Ganache</button><button class="btn primary" id="connectWallet">Connect MetaMask</button></div>
+  </header>
+  <main class="wrap">
+    <section class="hero"><div class="eyebrow">STUDENT REWARDS SYSTEM</div><h1>Achievements recognized.<br /><span>Rewards within reach.</span></h1><p>Issue rewards transparently, transfer tokens easily, and redeem items directly on Ganache using smart contracts.</p><div class="hero-tags"><span>◇ Solidity 0.8.x</span><span>◇ OpenZeppelin</span><span>◇ MetaMask / ethers.js</span></div></section>
+    <section class="stats" aria-label="Overview">
+      <article class="stat"><span>Your Balance</span><strong id="myBalance">—</strong><small>CRT · Campus Reward Token</small></article>
+      <article class="stat"><span>Total Supply</span><strong id="totalSupply">—</strong><small>Cap: 1,000,000 CRT</small></article>
+      <article class="stat"><span>Store Items</span><strong id="itemCount">—</strong><small>Redeem with CRT</small></article>
+      <article class="stat"><span>Token Status</span><strong id="tokenStatus">—</strong><small id="storeStatus">Store: —</small></article>
+    </section>
+    <section class="info-bar"><div><b>Account:</b> <span id="walletAddress">Not connected</span></div><div><b>Chain ID:</b> <span id="chainId">—</span></div><div><b>Role:</b> <span id="roleStatus">—</span></div><div><b>Token:</b> <span id="tokenAddress">—</span></div></section>
+    <div id="banner" class="banner" role="status">Start with “Connect MetaMask” and make sure Ganache is running on your computer.</div>
+    <nav class="section-links"><a href="#student">Student</a><a href="#shop">Rewards Store</a><a href="#admin">Admin</a><a href="#activity">Transactions & Events</a></nav>
+    <section id="student" class="section"><div class="section-title"><div><span class="eyebrow">01 / STUDENT</span><h2>Rewards Wallet</h2></div><button class="btn ghost" id="refresh">Refresh Data</button></div>
+      <div class="cols"><form class="panel" id="transferForm"><div class="panel-icon">↗</div><h3>Transfer Tokens</h3><p>Send CRT from your student account to another wallet.</p><label for="transferTo">Recipient Address</label><input id="transferTo" required placeholder="0x..." /><label for="transferAmount">CRT Amount</label><input id="transferAmount" type="number" min="0.000001" step="any" required placeholder="Example: 10" /><button class="btn primary wide">Transfer Tokens</button></form>
+        <div class="panel how"><div class="panel-icon">◎</div><h3>How It Works</h3><div class="steps"><div><span>1</span><p>Admins issue rewards to students for achievements or attendance.</p></div><div><span>2</span><p>Students can transfer CRT or use it to redeem items.</p></div><div><span>3</span><p>Approve CRT spending when needed, then redeem your item.</p></div></div><small>Ganache ETH is test currency used to pay gas fees. No real ETH is required.</small></div>
+      </div></section>
+    <section id="shop" class="section"><div class="section-title"><div><span class="eyebrow">02 / REWARDS</span><h2>Rewards Store</h2></div><span class="pill">On-chain inventory</span></div><div id="catalog" class="catalog"><div class="empty">Connect your wallet to view store items.</div></div></section>
+    <section id="admin" class="section"><div class="section-title"><div><span class="eyebrow">03 / ADMIN</span><h2>Admin Panel</h2></div><span class="pill amber" id="adminStatus">Admins Only</span></div>
+      <div class="admin-grid"><form class="panel" id="issueForm"><h3>✧ Issue Rewards</h3><p>Issue CRT to students for attendance or achievements.</p><label for="rewardTo">Student Wallet</label><input id="rewardTo" placeholder="0x..." required /><label for="rewardAmount">CRT Amount</label><input id="rewardAmount" type="number" min="0.000001" step="any" placeholder="50" required /><label for="rewardReason">Reward Reason</label><input id="rewardReason" placeholder="Attendance / Achievement" required /><button class="btn primary wide">Issue Rewards</button></form>
+        <form class="panel" id="addItemForm"><h3>◈ Add Item</h3><p>Create a new item with a redemption price and stock quantity.</p><label for="productName">Item Name</label><input id="productName" placeholder="Example: Water Bottle" required /><label for="productPrice">Price in CRT</label><input id="productPrice" type="number" min="0.000001" step="any" placeholder="25" required /><label for="productStock">Stock Quantity</label><input id="productStock" type="number" min="1" step="1" placeholder="10" required /><button class="btn primary wide">Add Item</button></form>
+        <div class="panel"><h3>⏸ Pause Controls</h3><p>Pause or resume token transactions and item redemptions.</p><div class="dual"><button class="btn warning" id="pauseToken">Pause Token</button><button class="btn ghost" id="unpauseToken">Resume Token</button></div><div class="dual"><button class="btn warning" id="pauseStore">Close Store</button><button class="btn ghost" id="unpauseStore">Open Store</button></div><p class="notice">Only accounts with the required role can perform these actions. Smart contracts enforce permissions on the blockchain.</p></div>
+        <form class="panel" id="restockForm"><h3>▣ Inventory Management</h3><p>Restock an existing item on the blockchain.</p><label for="restockItemId">Item ID</label><input id="restockItemId" type="number" min="1" step="1" required placeholder="1" /><label for="restockAmount">Quantity to Add</label><input id="restockAmount" type="number" min="1" step="1" required placeholder="5" /><button class="btn primary wide">Restock Item</button></form></div>
+    </section>
+    <section id="activity" class="section"><div class="section-title"><div><span class="eyebrow">04 / ON-CHAIN LOGS</span><h2>Transaction & Event Log</h2></div></div><div class="panel"><h3>Recent Blockchain Events</h3><div id="events" class="event-list"><p class="muted">No event data yet.</p></div><h3>Application Notifications</h3><div id="logs" class="app-logs"><p>Application ready.</p></div></div></section>
+  </main>
+  <footer class="wrap"><span>Campus Rewards / DS441 – TEAM 9</span><span>Local Ganache Demo · No real funds</span></footer>
+</body>
+</html>
