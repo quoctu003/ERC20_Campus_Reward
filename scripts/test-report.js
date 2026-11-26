@@ -21,7 +21,6 @@ class EvidenceReporter extends Spec {
       };
       const folder = path.resolve(__dirname, "../results");
       fs.mkdirSync(folder, { recursive: true });
-      fs.writeFileSync(path.join(folder, "test-results.json"), JSON.stringify(report, null, 2) + "\n");
       fs.writeFileSync(path.join(folder, "test-results.md"), [
         "# Automated Test Results", "",
         `Generated: ${report.generatedAt}`,

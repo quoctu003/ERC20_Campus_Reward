@@ -1,6 +1,6 @@
 # Remix IDE + Ganache — Team 9
 
-This guide supports the same ERC-20 Campus Token and Reward Program as the Hardhat project. Keep all project materials in English.
+This guide supports the same ERC-20 Campus Token and Reward Program as the Hardhat project. Follow README.md for the main setup. The optional remix/ folder is generated on demand and is not included in the compact source tree; run npm run remix:prepare before using its files.
 
 ## 1. Required Submission Workflow
 
@@ -9,7 +9,7 @@ The assignment explicitly requires deployment to Ganache using **Hardhat or Truf
 From the project root, with Ganache running:
 
 ```powershell
-npm install
+npm ci
 npm run compile
 npm run test:report
 npm run deploy:ganache
@@ -124,7 +124,7 @@ The automated suite also tests invalid addresses, zero amounts, missing reasons,
 
 ## 7. Evidence and Troubleshooting
 
-- `results/test-results.md` and `.json`: automated test outcomes.
+- `results/test-results.md`: automated test outcomes.
 - `results/gas-report.md` and `.json`: measured gas, transaction hashes, and the optimization comparison on independent contracts.
 - `results/deployment-verification.json`: the current frontend contracts and Ganache state.
 - `report/Team9_ERC20_Report.docx` and `.pdf`: the five-page report.

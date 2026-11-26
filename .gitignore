@@ -4,10 +4,14 @@ cache/
 coverage/
 coverage.json
 dist/
+remix/
 ~$*
 .env
+.env.*
+!.env.example
 frontend/deployment.previous.json
 *.log
+*.zip
 .DS_Store
 *.pem
 *.key

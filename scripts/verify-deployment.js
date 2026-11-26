@@ -8,6 +8,11 @@ async function main() {
   const { ethers } = hre;
   const chainId = Number((await ethers.provider.getNetwork()).chainId);
   if (chainId !== d.chainId) throw new Error("Frontend chain ID does not match Ganache.");
+  for (const address of [d.tokenAddress, d.storeAddress]) {
+    if ((await ethers.provider.getCode(address)) === "0x") {
+      throw new Error("Deployment not found on this Ganache workspace. Open the original workspace, or run npm run deploy:ganache to create a new demo and refresh the frontend addresses.");
+    }
+  }
   const token = await ethers.getContractAt("CampusToken", d.tokenAddress);
   const store = await ethers.getContractAt("RewardStore", d.storeAddress);
   if ((await store.token()).toLowerCase() !== d.tokenAddress.toLowerCase()) throw new Error("Token/store mismatch.");
@@ -30,12 +35,22 @@ async function main() {
       }
     }
   }
+  const accounts = [];
+  for (const [index, signer] of (await ethers.getSigners()).slice(0, 3).entries()) {
+    accounts.push({
+      ganacheIndex: index,
+      address: signer.address,
+      balanceCRT: ethers.formatEther(await token.balanceOf(signer.address)),
+      isRewarder: await token.hasRole(await token.REWARDER_ROLE(), signer.address)
+    });
+  }
   const result = {
     verifiedAt: new Date().toISOString(), network: hre.network.name, chainId,
     client: await ethers.provider.send("web3_clientVersion", []),
     ...d, tokenName: await token.name(), symbol: await token.symbol(),
     capCRT: ethers.formatEther(await token.cap()), totalSupplyCRT: ethers.formatEther(await token.totalSupply()),
     tokenPaused: await token.paused(), storePaused: await store.paused(),
+    accounts, storeBalanceCRT: ethers.formatEther(await token.balanceOf(d.storeAddress)),
     items, deploymentTransactions: transactions
   };
   const file = path.resolve(__dirname, "../results/deployment-verification.json");
@@ -43,5 +58,7 @@ async function main() {
   fs.writeFileSync(file, JSON.stringify(result, null, 2) + "\n");
   console.log(`Verified ${result.tokenName}, both admin roles and ${items.length} catalog items on Ganache chain ${chainId}.`);
   console.log("Evidence:", file);
+  console.table(accounts);
+  console.log(`Total supply: ${result.totalSupplyCRT} CRT; token paused: ${result.tokenPaused}; store paused: ${result.storePaused}.`);
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

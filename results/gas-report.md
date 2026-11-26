@@ -1,6 +1,6 @@
 # Actual transaction gas – ganache (chain 1337)
 Compiler 0.8.24, EVM paris, optimizer enabled (200 runs).
-Run generated: 2026-11-24T06:26:49.660Z
+Run generated: 2026-11-26T03:09:32.101Z
 
 | Operation | gasUsed |
 |---|---:|

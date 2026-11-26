@@ -1,20 +1,41 @@
 {
-  "verifiedAt": "2026-11-24T06:29:28.167Z",
+  "verifiedAt": "2026-11-26T03:09:54.222Z",
   "network": "ganache",
   "chainId": 1337,
   "client": "Ganache/v7.7.3/EthereumJS TestRPC/v7.7.3/ethereum-js",
-  "tokenAddress": "0x5bdB8a73F967A034e16f3199c2a7C8d6a79A4CF7",
-  "storeAddress": "0xDD6EbF786a79cFE68d221b710Da6cC97f76772C6",
-  "admin": "0x44Db043f488c7A97E8Fccc5bcc8ABf347d9a2006",
-  "deployBlock": 7,
+  "tokenAddress": "0x326e482607AF1ce94bfabe7F0347c96EF2571804",
+  "storeAddress": "0xFcbF59AFB5c6fB473c958Ddc5f7Ab74717ea22F4",
+  "admin": "0x896a1E245e7954028EBb04B41E27e915C766854C",
+  "deployBlock": 1,
   "rpcUrl": "http://127.0.0.1:7545",
-  "createdAt": "2026-11-24T06:29:21.591Z",
+  "createdAt": "2026-11-26T03:09:17.712Z",
   "tokenName": "Campus Reward Token",
   "symbol": "CRT",
   "capCRT": "1000000.0",
   "totalSupplyCRT": "0.0",
   "tokenPaused": false,
   "storePaused": false,
+  "accounts": [
+    {
+      "ganacheIndex": 0,
+      "address": "0x896a1E245e7954028EBb04B41E27e915C766854C",
+      "balanceCRT": "0.0",
+      "isRewarder": true
+    },
+    {
+      "ganacheIndex": 1,
+      "address": "0x59Ded35d598609cb7d8a81a61ea8303279447C46",
+      "balanceCRT": "0.0",
+      "isRewarder": false
+    },
+    {
+      "ganacheIndex": 2,
+      "address": "0x6599ec0771A410220E82DBa944D314628F2A7729",
+      "balanceCRT": "0.0",
+      "isRewarder": false
+    }
+  ],
+  "storeBalanceCRT": "0.0",
   "items": [
     {
       "id": 1,
@@ -47,16 +68,16 @@
   ],
   "deploymentTransactions": [
     {
-      "hash": "0x0cee2e3861b71df5cd6cc81719af19128b1fb06bad319fc3a49f4535ddbf52b6",
-      "contractAddress": "0x5bdB8a73F967A034e16f3199c2a7C8d6a79A4CF7",
-      "blockNumber": 7,
+      "hash": "0x49b6097a1f2c8481c1880603677384cfdc157a1685ec71fa946571f931bbe8f7",
+      "contractAddress": "0x326e482607AF1ce94bfabe7F0347c96EF2571804",
+      "blockNumber": 1,
       "gasUsed": "1058333",
       "status": 1
     },
     {
-      "hash": "0x1ecf5ff08c418a2b598746527567aefa1fde54c189b61905d83f97b209bda5cb",
-      "contractAddress": "0xDD6EbF786a79cFE68d221b710Da6cC97f76772C6",
-      "blockNumber": 8,
+      "hash": "0x692ef42e81f82fd06fdcad8f3139a6c3e2b75f95ec1d58bf5dad6a08a65bcfff",
+      "contractAddress": "0xFcbF59AFB5c6fB473c958Ddc5f7Ab74717ea22F4",
+      "blockNumber": 2,
       "gasUsed": "1417251",
       "status": 1
     }
