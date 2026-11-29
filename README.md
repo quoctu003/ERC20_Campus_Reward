@@ -55,6 +55,8 @@ npm run test:ui
 
 The first installation and Solidity compiler download need internet access. `npm ci` copies the pinned ethers.js browser build and its license into `frontend/vendor/`. The prepared application uses local scripts and fonts; no CDN is required during the demo.
 
+Asset URLs include content versions so a browser cannot mix an older cached stylesheet or script with a newer page. `npm start` refreshes these versions automatically; when using another static server after editing frontend files, run `npm run frontend:prepare` first.
+
 ### Create and save Ganache
 
 1. Open Ganache Desktop. Create a new Ethereum workspace, or save your existing Quickstart workspace.
@@ -200,6 +202,7 @@ The generator needs Arial (Windows) or DejaVu Sans (Linux), validates evidence/s
 
 | Symptom | Action |
 |---|---|
+| Huge black icons or broken layout after an update | Open `http://127.0.0.1:5500/?refresh=1` to load a fresh page. The versioned CSS/JS then bypass old cached files. No wallet reset is needed. |
 | Ganache unavailable | Open the saved workspace; check `127.0.0.1:7545`; reconnect through the network button. |
 | Wrong chain | Select Ganache Local; compare its Chain ID with `deployment.json`. |
 | Missing code / verification fails | Check the workspace first. After a deliberate chain reset, deploy again, refresh and update MetaMask's CRT address. |

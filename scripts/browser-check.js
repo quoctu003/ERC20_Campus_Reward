@@ -31,7 +31,17 @@ async function main() {
   for (const [name, price, stock] of [["Notebook", "10", 30], ["Canteen Voucher", "25", 20], ["Campus Mug", "45", 12], ["University T-shirt", "100", 8]]) await (await store.addItem(name, ethers.parseEther(price), stock)).wait();
   const config = { chainId: 31337, rpcUrl: rpc, tokenAddress: await token.getAddress(), storeAddress: await store.getAddress(), admin: accounts[0], deployBlock: 1 };
   console.log("Test contracts deployed.");
-  server = http.createServer((req, res) => { if (req.url.split("?")[0] === "/deployment.json") { res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" }); res.end(JSON.stringify(config)); } else require("./serve")(req, res); });
+  server = http.createServer((req, res) => {
+    // Prime a legacy cache on the same origin before loading the new page.
+    const legacy = {
+      "/__legacy-cache.html": ["text/html", '<!doctype html><link rel="stylesheet" href="/styles.css"><script src="/app.js"></script>Legacy cache fixture'],
+      "/styles.css": ["text/css", "body{background:#081320;color:white}"],
+      "/app.js": ["application/javascript", "window.__legacyCacheLoaded=true;"]
+    }[req.url];
+    if (legacy) { res.writeHead(200, { "Content-Type": legacy[0], "Cache-Control": "public, max-age=86400" }); return res.end(legacy[1]); }
+    if (req.url.split("?")[0] === "/deployment.json") { res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" }); res.end(JSON.stringify(config)); }
+    else require("./serve")(req, res);
+  });
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   const url = `http://127.0.0.1:${server.address().port}`;
   browser = spawn(chrome, ["--headless=new", "--no-first-run", "--no-default-browser-check", "--disable-extensions", "--disable-background-networking", "--disable-sync", "--disable-gpu", "--remote-debugging-port=0", `--user-data-dir=${path.join(folder, "profile")}`, "about:blank"], { windowsHide: true, stdio: "ignore" });
@@ -64,8 +74,18 @@ async function main() {
       return data.result;
     }};
   })();` });
+  await cdp("Network.enable"); await cdp("Network.setCacheDisabled", { cacheDisabled: false });
+  await cdp("Page.navigate", { url: url + "/__legacy-cache.html" });
+  await until(() => evaluate("window.__legacyCacheLoaded && getComputedStyle(document.body).backgroundColor === 'rgb(8, 19, 32)'"));
   await cdp("Page.navigate", { url }); await ready();
-  await check("Guest can browse real catalog; signing controls stay disabled", async () => { assertions.equal(await evaluate("document.querySelectorAll('.product-card').length"), 4); assertions.equal(await evaluate("document.querySelector('#transferForm button').disabled"), true); });
+  await check("Guest gets the current layout and catalog despite cached legacy CSS/JS; signing stays disabled", async () => {
+    assertions.equal(await evaluate("document.querySelectorAll('.product-card').length"), 4);
+    assertions.equal(await evaluate("document.querySelector('#transferForm button').disabled"), true);
+    assertions.equal(await evaluate("getComputedStyle(document.querySelector('.sidebar')).width"), "238px");
+    assertions.equal(await evaluate("document.querySelector('.svg-sprite').getBoundingClientRect().width"), 0);
+    assertions.equal(await evaluate("document.title"), "Overview · Campus Rewards");
+    assertions.equal(await evaluate("!!window.__legacyCacheLoaded"), false);
+  });
   await click("#connectWallet"); await until(() => evaluate("S.roles.rewarder === true && !S.refreshing"));
   await check("Connected admin is identified by contract roles", async () => assertions.equal(await evaluate("document.getElementById('roleStatus').textContent"), "Administrator"));
   await evaluate("location.hash='#admin'");
