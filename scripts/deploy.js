@@ -57,7 +57,7 @@ async function main() {
   fs.writeFileSync(path.join(dir, "deployment.json"), JSON.stringify(deployment, null, 2) + "\n");
   console.log("Frontend configuration written to frontend/deployment.json and frontend/abi/*.json");
   console.log("Token gas:", tokenReceipt.gasUsed.toString(), "/ Store gas:", storeReceipt.gasUsed.toString());
-  console.log("NEXT: cd frontend && python -m http.server 5500");
+  console.log("NEXT: npm run verify:ganache, then npm start");
 }
 
 main().catch((error) => { console.error(error); process.exitCode = 1; });

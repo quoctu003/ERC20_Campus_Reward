@@ -1,0 +1,95 @@
+{
+  "unit": {
+    "generatedAt": "2026-11-29T06:11:04.795Z",
+    "nodeVersion": "v24.16.0",
+    "tests": 7,
+    "passes": 7,
+    "failures": 0,
+    "exitCode": 0,
+    "output": "TAP version 13\n# Subtest: CRT inputs preserve exact 18-decimal precision\nok 1 - CRT inputs preserve exact 18-decimal precision\n  ---\n  duration_ms: 5.189\n  type: 'test'\n  ...\n# Subtest: reject malformed, negative, zero and out-of-range amounts\nok 2 - reject malformed, negative, zero and out-of-range amounts\n  ---\n  duration_ms: 1.5721\n  type: 'test'\n  ...\n# Subtest: quantity validation does not round values through floating point\nok 3 - quantity validation does not round values through floating point\n  ---\n  duration_ms: 1.0261\n  type: 'test'\n  ...\n# Subtest: invalid checksum and zero addresses are rejected\nok 4 - invalid checksum and zero addresses are rejected\n  ---\n  duration_ms: 9.9057\n  type: 'test'\n  ...\n# Subtest: formatted token values keep large integers and flag rounded fractions\nok 5 - formatted token values keep large integers and flag rounded fractions\n  ---\n  duration_ms: 2.1099\n  type: 'test'\n  ...\n# Subtest: purchase checks stock before balance and computes the exact total\nok 6 - purchase checks stock before balance and computes the exact total\n  ---\n  duration_ms: 1.5281\n  type: 'test'\n  ...\n# Subtest: paused and hidden orders are blocked before requesting approval\nok 7 - paused and hidden orders are blocked before requesting approval\n  ---\n  duration_ms: 0.4131\n  type: 'test'\n  ...\n1..7\n# tests 7\n# suites 0\n# pass 7\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 557.6842\n"
+  },
+  "browser": {
+    "generatedAt": "2026-11-29T06:10:33.315Z",
+    "environment": "Chromium headless; separate Hardhat chain 31337; injected EIP-1193 test wallet",
+    "metaMaskExtensionTested": false,
+    "productionDeploymentChanged": false,
+    "screenshot": "screenshots/overview-desktop.png (isolated test fixture)",
+    "results": [
+      {
+        "name": "Guest can browse real catalog; signing controls stay disabled",
+        "status": "passed",
+        "durationMs": 4
+      },
+      {
+        "name": "Connected admin is identified by contract roles",
+        "status": "passed",
+        "durationMs": 2
+      },
+      {
+        "name": "Reward review and signed issuance update the student balance",
+        "status": "passed",
+        "durationMs": 404
+      },
+      {
+        "name": "Account switch removes admin permissions automatically",
+        "status": "passed",
+        "durationMs": 11
+      },
+      {
+        "name": "Student transfer updates both on-chain balances",
+        "status": "passed",
+        "durationMs": 281
+      },
+      {
+        "name": "Redeem requests exact approval then records the order",
+        "status": "passed",
+        "durationMs": 431
+      },
+      {
+        "name": "Receipt dialog exposes actual receipt gas and event details",
+        "status": "passed",
+        "durationMs": 158
+      },
+      {
+        "name": "Manager can list, restock, reprice and change availability",
+        "status": "passed",
+        "durationMs": 1262
+      },
+      {
+        "name": "Treasury withdrawal moves collected CRT",
+        "status": "passed",
+        "durationMs": 349
+      },
+      {
+        "name": "Pause state disables payments and resume restores them",
+        "status": "passed",
+        "durationMs": 470
+      },
+      {
+        "name": "Wallet rejection leaves balances unchanged and unlocks the UI",
+        "status": "passed",
+        "durationMs": 238
+      },
+      {
+        "name": "Changing wallet after approval cannot submit a redemption",
+        "status": "passed",
+        "durationMs": 671
+      },
+      {
+        "name": "Wrong-chain change clears account and privileged controls",
+        "status": "passed",
+        "durationMs": 465
+      },
+      {
+        "name": "Mobile store has no page-level horizontal overflow",
+        "status": "passed",
+        "durationMs": 5
+      },
+      {
+        "name": "Browser reports no unhandled JavaScript exceptions",
+        "status": "passed",
+        "durationMs": 2
+      }
+    ]
+  }
+}

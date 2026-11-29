@@ -1,47 +1,49 @@
 {
-  "verifiedAt": "2026-11-26T03:09:54.222Z",
-  "network": "ganache",
   "chainId": 1337,
-  "client": "Ganache/v7.7.3/EthereumJS TestRPC/v7.7.3/ethereum-js",
-  "tokenAddress": "0x326e482607AF1ce94bfabe7F0347c96EF2571804",
-  "storeAddress": "0xFcbF59AFB5c6fB473c958Ddc5f7Ab74717ea22F4",
-  "admin": "0x896a1E245e7954028EBb04B41E27e915C766854C",
+  "tokenAddress": "0xf1FbeCc61f2223C7e78393cB0f6b86f2AC75C86d",
+  "storeAddress": "0xfe8e4e19C64099488e78dBc4F1fEF2dCBfAc47e3",
+  "admin": "0x53e22fa73ed8703b05b5246879058f5a54DAf43f",
   "deployBlock": 1,
   "rpcUrl": "http://127.0.0.1:7545",
-  "createdAt": "2026-11-26T03:09:17.712Z",
+  "createdAt": "2026-11-29T05:01:45.390Z",
+  "verifiedAt": "2026-11-29T05:56:38.480Z",
+  "network": "ganache",
+  "client": "Ganache/v7.7.3/EthereumJS TestRPC/v7.7.3/ethereum-js",
+  "verifiedBlock": 39,
   "tokenName": "Campus Reward Token",
   "symbol": "CRT",
+  "decimals": 18,
   "capCRT": "1000000.0",
-  "totalSupplyCRT": "0.0",
+  "totalSupplyCRT": "200.0",
   "tokenPaused": false,
   "storePaused": false,
   "accounts": [
     {
       "ganacheIndex": 0,
-      "address": "0x896a1E245e7954028EBb04B41E27e915C766854C",
+      "address": "0x53e22fa73ed8703b05b5246879058f5a54DAf43f",
       "balanceCRT": "0.0",
       "isRewarder": true
     },
     {
       "ganacheIndex": 1,
-      "address": "0x59Ded35d598609cb7d8a81a61ea8303279447C46",
+      "address": "0x52284A5ccd2c7Fc9d6a69757A2DA59b996B2f650",
       "balanceCRT": "0.0",
       "isRewarder": false
     },
     {
       "ganacheIndex": 2,
-      "address": "0x6599ec0771A410220E82DBa944D314628F2A7729",
-      "balanceCRT": "0.0",
+      "address": "0xF21EEbA243FFA0d2E1822aDCCfFF9B244a595AF6",
+      "balanceCRT": "190.0",
       "isRewarder": false
     }
   ],
-  "storeBalanceCRT": "0.0",
+  "storeBalanceCRT": "10.0",
   "items": [
     {
       "id": 1,
       "name": "Notebook",
       "priceCRT": "10.0",
-      "stock": "30",
+      "stock": "29",
       "active": true
     },
     {
@@ -66,20 +68,84 @@
       "active": true
     }
   ],
+  "nextOrderId": "2",
   "deploymentTransactions": [
     {
-      "hash": "0x49b6097a1f2c8481c1880603677384cfdc157a1685ec71fa946571f931bbe8f7",
-      "contractAddress": "0x326e482607AF1ce94bfabe7F0347c96EF2571804",
+      "contract": "CampusToken",
+      "hash": "0x9f33d87dc3d408fe5c52e3fc3b2f2fcf7365c33f80697f4c4b79a65e1049df6f",
+      "contractAddress": "0xf1FbeCc61f2223C7e78393cB0f6b86f2AC75C86d",
       "blockNumber": 1,
       "gasUsed": "1058333",
-      "status": 1
+      "status": 1,
+      "constructorMatches": true
     },
     {
-      "hash": "0x692ef42e81f82fd06fdcad8f3139a6c3e2b75f95ec1d58bf5dad6a08a65bcfff",
-      "contractAddress": "0xFcbF59AFB5c6fB473c958Ddc5f7Ab74717ea22F4",
+      "contract": "RewardStore",
+      "hash": "0x40ce926875c8e62493fe41601ebe9b8d80023af026d87b4eb4518b832edd9c4c",
+      "contractAddress": "0xfe8e4e19C64099488e78dBc4F1fEF2dCBfAc47e3",
       "blockNumber": 2,
       "gasUsed": "1417251",
-      "status": 1
+      "status": 1,
+      "constructorMatches": true
     }
-  ]
+  ],
+  "runtimeChecks": [
+    {
+      "contract": "CampusToken",
+      "address": "0xf1FbeCc61f2223C7e78393cB0f6b86f2AC75C86d",
+      "matchesCompiledRuntime": true,
+      "codeHash": "0xa2db627c97e9c6a00aedde6bfde7cc742f6ca85f6e13c7a4db0b87d2a07496bd",
+      "immutableValuesCheckedThroughGettersAndConstructor": true
+    },
+    {
+      "contract": "RewardStore",
+      "address": "0xfe8e4e19C64099488e78dBc4F1fEF2dCBfAc47e3",
+      "matchesCompiledRuntime": true,
+      "codeHash": "0x8a29e8e90e1cefbadf8fdc7bd52b2b593bd0fbb67706a338dec945ce8456faed",
+      "immutableValuesCheckedThroughGettersAndConstructor": true
+    }
+  ],
+  "roleChecks": [
+    {
+      "contract": "CampusToken",
+      "role": "DEFAULT_ADMIN_ROLE",
+      "account": "0x53e22fa73ed8703b05b5246879058f5a54DAf43f",
+      "granted": true
+    },
+    {
+      "contract": "CampusToken",
+      "role": "REWARDER_ROLE",
+      "account": "0x53e22fa73ed8703b05b5246879058f5a54DAf43f",
+      "granted": true
+    },
+    {
+      "contract": "CampusToken",
+      "role": "PAUSER_ROLE",
+      "account": "0x53e22fa73ed8703b05b5246879058f5a54DAf43f",
+      "granted": true
+    },
+    {
+      "contract": "RewardStore",
+      "role": "DEFAULT_ADMIN_ROLE",
+      "account": "0x53e22fa73ed8703b05b5246879058f5a54DAf43f",
+      "granted": true
+    },
+    {
+      "contract": "RewardStore",
+      "role": "STORE_MANAGER_ROLE",
+      "account": "0x53e22fa73ed8703b05b5246879058f5a54DAf43f",
+      "granted": true
+    },
+    {
+      "contract": "RewardStore",
+      "role": "PAUSER_ROLE",
+      "account": "0x53e22fa73ed8703b05b5246879058f5a54DAf43f",
+      "granted": true
+    }
+  ],
+  "sourceSHA256": {
+    "contracts/CampusToken.sol": "b14bbe209c211c0c38fcd6ddbb59f0539bec708f6069ead1e48ccbac29a542ff",
+    "contracts/RewardStore.sol": "126f838b951d4a3b0132d023a3174d430f118bd34f5dded42adb9da53101b0e2"
+  },
+  "note": "State fields are read at verifiedBlock. Read-only verification; no transactions submitted. Ganache resets invalidate this historical evidence."
 }

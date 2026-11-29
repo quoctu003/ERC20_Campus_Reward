@@ -1,9 +1,9 @@
 {
   "chainId": 1337,
-  "tokenAddress": "0x326e482607AF1ce94bfabe7F0347c96EF2571804",
-  "storeAddress": "0xFcbF59AFB5c6fB473c958Ddc5f7Ab74717ea22F4",
-  "admin": "0x896a1E245e7954028EBb04B41E27e915C766854C",
+  "tokenAddress": "0xf1FbeCc61f2223C7e78393cB0f6b86f2AC75C86d",
+  "storeAddress": "0xfe8e4e19C64099488e78dBc4F1fEF2dCBfAc47e3",
+  "admin": "0x53e22fa73ed8703b05b5246879058f5a54DAf43f",
   "deployBlock": 1,
   "rpcUrl": "http://127.0.0.1:7545",
-  "createdAt": "2026-11-26T03:09:17.712Z"
+  "createdAt": "2026-11-29T05:01:45.390Z"
 }
