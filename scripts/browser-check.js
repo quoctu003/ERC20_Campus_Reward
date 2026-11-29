@@ -85,6 +85,11 @@ async function main() {
     assertions.equal(await evaluate("document.querySelector('.svg-sprite').getBoundingClientRect().width"), 0);
     assertions.equal(await evaluate("document.title"), "Overview · Campus Rewards");
     assertions.equal(await evaluate("!!window.__legacyCacheLoaded"), false);
+    assertions.deepEqual(await evaluate("[...document.querySelectorAll('[data-nav]')].map(n => n.dataset.nav)"), ["overview", "shop", "activity", "admin"]);
+    await click("#networkButton");
+    assertions.equal(await evaluate("document.getElementById('tokenAddress').textContent"), config.tokenAddress);
+    assertions.equal(await evaluate("document.getElementById('storeAddress').textContent"), config.storeAddress);
+    await click("[data-close='networkDialog']");
   });
   await click("#connectWallet"); await until(() => evaluate("S.roles.rewarder === true && !S.refreshing"));
   await check("Connected admin is identified by contract roles", async () => assertions.equal(await evaluate("document.getElementById('roleStatus').textContent"), "Administrator"));

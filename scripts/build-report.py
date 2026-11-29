@@ -1,4 +1,4 @@
-"""Build the six-page submission from checked-in, measured evidence.
+"""Build the compact submission from checked-in, measured evidence.
 
 Install report/requirements.txt first. No Word automation or network is needed.
 """
@@ -90,7 +90,7 @@ table(b, ["Requirement", "Implementation and evidence"], [
     ["Events and access control", "OpenZeppelin AccessControl; token, catalog, order, treasury and pause events."],
     ["Automated tests and reverts", f"{N} contract tests, {U} input-validation tests and {B} browser checks; detailed results in results/."],
     ["Web application", "English HTML/CSS/JS interface, ethers.js and MetaMask; overview, store, activity and administration."],
-    ["Gas analysis and delivery", "Measured Ganache receipts, a controlled quantity-batching comparison, setup instructions and a 10-minute demo plan."]
+    ["Gas analysis and delivery", "Measured Ganache receipts, a controlled quantity-batching comparison, reproducible setup instructions in README.md."]
 ], [0.31, 0.69])
 h(b, "Implementation baseline")
 p(b, "The project pins OpenZeppelin Contracts 5.0.2, ethers.js 6.14.0 and Hardhat 2.28.0. Solidity targets the Paris EVM with the optimizer enabled for 200 runs. The recorded deployment uses Ganache 7.7.3, chain ID 1337. Verification was run with Node.js " + tests["nodeVersion"] + ". Frontend dependencies are served locally, so the prepared demo has no CDN dependency.")
@@ -148,6 +148,9 @@ table(b, ["Observed state at the verified block", "Value"], [
 ], [0.63, 0.37])
 small(b, "This is a historical snapshot, not a fresh-chain example. New demo transactions change it. Contract tests and browser checks use isolated chains; gas measurements use separate contracts on Ganache. None of those runs reset the saved demo contracts.")
 
+h(b, "References and evidence")
+small(b, 'Ethereum, <a href="https://eips.ethereum.org/EIPS/eip-20" color="#183C34">ERC-20: Token Standard</a> — standard balances, transfers and allowance interface.<br/>OpenZeppelin, <a href="https://github.com/OpenZeppelin/openzeppelin-contracts/tree/v5.0.2/contracts" color="#183C34">Contracts v5.0.2</a> — the pinned source used for ERC-20 extensions, access control and transfer safety.<br/>ethers.js, <a href="https://docs.ethers.org/v6/" color="#183C34">v6 documentation</a> — providers, contracts, exact unit conversion and receipts. The project pins 6.14.0.<br/>Project evidence: results/test-results.json, frontend-tests.json, gas-report.json and deployment-verification.json. Reproduction commands: README.md. References checked 29 November 2026.')
+
 b = page("Gas measurements and optimization")
 h(b, "5. Measurement method")
 p(b, "The gas script executes transactions and reads receipt.gasUsed after confirmation. The values below were collected on Ganache, not estimated by the interface. Measurements use separate contracts so the main demo configuration stays intact. Transaction hashes, measurement addresses and compiler settings are saved in results/gas-report.json.")
@@ -164,22 +167,6 @@ table(b, ["Same final payment and stock", "Measured cost"], [
 p(b, "Both paths leave the student with 60 CRT, the store with 40 CRT and eight units in stock. The calculation excludes deployment, issuance and allowance setup. The batch creates one order, whereas separate calls create two. This is a measured tradeoff for a multi-unit purchase, not a universal saving for every transaction.")
 small(b, "The main single-item measurement consumes its exact allowance; the batching fixtures retain a nonzero allowance. Their different storage transitions explain why the first redemption costs differ. Gas also changes with inputs and storage state. A fee is gas used × effective gas price, paid in Ganache test ETH, not CRT.")
 
-b = page("Setup, live demonstration and references")
-h(b, "6. Prepare once, reopen the same workspace")
-p(b, "Install the pinned dependencies with npm ci and compile with npm run compile. In Ganache Desktop, create and save Team9_CampusReward, using RPC http://127.0.0.1:7545 and chain ID 1337. Run npm run deploy:ganache once for a new chain, then npm run verify:ganache. Deployment creates four sample products and writes the addresses and ABIs used by the frontend.")
-p(b, "Add the matching local network to MetaMask and import Ganache accounts A0, A1 and A2. Confirm their public addresses, then run npm start and open http://127.0.0.1:5500. Connect the selected account to the site. A wallet name does not grant a role; the deployed contracts determine permissions. Full first-run steps and troubleshooting are in README.md.")
-p(b, "At the end of a session, wait for pending transactions, stop the website with Ctrl+C and close Ganache normally. Next time, reopen the same saved workspace, unlock the same MetaMask browser profile, run npm run verify:ganache and npm start. Imported accounts persist in that profile; private keys do not need to be entered on each restart. Reinstalling or resetting the wallet, changing profiles, or replacing the Ganache accounts changes this assumption. Redeploy only when deliberately creating a new deployment.")
-h(b, "A ten-minute presentation")
-table(b, ["Time", "Demonstration"], [
-    ["0:00–2:00", "Introduce the problem, two-contract diagram, cap, roles and current deployment addresses."],
-    ["2:00–4:00", "As A0, issue 200 CRT to A1 for attendance; inspect RewardIssued and the new balance."],
-    ["4:00–6:00", "As A1, transfer 20 CRT to A2, then approve and redeem one Notebook; inspect stock and receipt."],
-    ["6:00–8:00", "Show student/admin permissions; pause and resume; explain at least three tested revert cases."],
-    ["8:00–10:00", "Present saved test and gas evidence, the measured optimization and the remaining trust assumptions."]
-], [0.19, 0.81])
-p(b, "Use starting balances recorded before the presentation. The example adds to saved state: after issuance, transfer and a 10 CRT Notebook, A1 gains 170 CRT, A2 gains 20 CRT and the treasury gains 10 CRT. Total supply grows by 200 CRT and Notebook stock falls by one. These are changes from the starting state, not claims that all accounts begin at zero.")
-h(b, "References and evidence")
-small(b, 'Ethereum, <a href="https://eips.ethereum.org/EIPS/eip-20" color="#183C34">ERC-20: Token Standard</a> — standard balances, transfers and allowance interface.<br/>OpenZeppelin, <a href="https://github.com/OpenZeppelin/openzeppelin-contracts/tree/v5.0.2/contracts" color="#183C34">Contracts v5.0.2</a> — the pinned source used for ERC-20 extensions, access control and transfer safety.<br/>ethers.js, <a href="https://docs.ethers.org/v6/" color="#183C34">v6 documentation</a> — providers, contracts, exact unit conversion and receipts. The project pins 6.14.0.<br/>Project evidence: results/test-results.json, frontend-tests.json, gas-report.json and deployment-verification.json. Reproduction commands: README.md. References checked 29 November 2026.')
 
 def diagram():
     d = Drawing(WIDTH, 163)
@@ -215,7 +202,7 @@ def footer(canvas, doc):
     canvas.saveState(); canvas.setStrokeColor(colors.HexColor("#CBD8D0")); canvas.line(48,42,A4[0]-48,42)
     canvas.setFont("Campus",8); canvas.setFillColor(MUTED)
     canvas.drawString(48,29,"TEAM 9  /  ERC-20 CAMPUS TOKEN AND REWARD PROGRAM")
-    canvas.drawRightString(A4[0]-48,29,f"{doc.page} / 6"); canvas.restoreState()
+    canvas.drawRightString(A4[0]-48,29,f"{doc.page} / {len(pages)}"); canvas.restoreState()
 
 OUT.mkdir(exist_ok=True)
 story = []
@@ -229,7 +216,7 @@ for index, (title, blocks) in enumerate(pages):
 temp_pdf = OUT / "Team9_ERC20_Report.build.pdf"
 SimpleDocTemplate(str(temp_pdf),pagesize=A4,rightMargin=48,leftMargin=48,topMargin=42,bottomMargin=53,title="Team 9 — ERC-20 Campus Token and Reward Program",author="Đỗ Quốc Tú; Nguyễn Văn Phi").build(story,onFirstPage=footer,onLaterPages=footer)
 with fitz.open(temp_pdf) as document:
-    assert len(document) == 6, f"Report must be six pages, got {len(document)}; adjust layout before publishing."
+    assert 4 <= len(pages) <= 6 and len(document) == len(pages), f"Expected {len(pages)} pages within the assignment limit; got {len(document)}."
     previews = OUT / "previews"; previews.mkdir(exist_ok=True)
     for i, sheet in enumerate(document):
         assert sheet.get_text().strip(), f"Empty page {i+1}"
@@ -291,4 +278,4 @@ document.core_properties.author="Đỗ Quốc Tú; Nguyễn Văn Phi"
 temp_docx=OUT/"Team9_ERC20_Report.build.docx"
 document.save(temp_docx)
 temp_docx.replace(OUT/"Team9_ERC20_Report.docx")
-print(f"Built 6-page PDF and editable Word report from {N} contract tests, {U} UI tests and {B} browser checks.")
+print(f"Built {len(pages)}-page PDF and editable Word report from {N} contract tests, {U} UI tests and {B} browser checks.")

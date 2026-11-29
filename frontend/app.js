@@ -17,7 +17,7 @@ function setBadge(id, text, kind) { txt(id, text); $(id).className = "badge " + 
 function value(id, amount, suffix = "") { txt(id, C.format(amount) + suffix); $(id).title = exact(amount) + suffix; }
 function details(id, rows) { const node = $(id); node.replaceChildren(); for (const [label, content] of rows) node.append(el("dt", label), el("dd", String(content))); }
 function navigate() {
-  const names = { overview: "Overview", shop: "Reward store", activity: "Activity", admin: "Administration", demo: "Demo guide" };
+  const names = { overview: "Overview", shop: "Reward store", activity: "Activity", admin: "Administration" };
   const selected = Object.hasOwn(names, location.hash.slice(1)) ? location.hash.slice(1) : "overview";
   document.querySelectorAll("[data-view]").forEach(node => { node.hidden = node.dataset.view !== selected; });
   document.querySelectorAll("[data-nav]").forEach(node => { if (node.dataset.nav === selected) node.setAttribute("aria-current", "page"); else node.removeAttribute("aria-current"); });
@@ -109,7 +109,7 @@ async function openNetwork() {
       [S.config, S.tokenAbi, S.storeAbi] = files;
       C.address(S.config.tokenAddress); C.address(S.config.storeAddress);
       if (!Number.isSafeInteger(S.config.chainId) || S.config.chainId <= 0) throw new Error("Invalid deployment Chain ID.");
-      for (const [id, text] of [["chainId", S.config.chainId], ["rpcUrl", S.config.rpcUrl], ["demoNetwork", `Ganache · Chain ${S.config.chainId}`], ["demoToken", S.config.tokenAddress], ["demoStore", S.config.storeAddress], ["demoAdmin", S.config.admin]]) txt(id, text);
+      for (const [id, text] of [["chainId", S.config.chainId], ["rpcUrl", S.config.rpcUrl], ["tokenAddress", S.config.tokenAddress], ["storeAddress", S.config.storeAddress], ["adminAddress", S.config.admin]]) txt(id, text);
     }
     const response = await fetch(S.config.rpcUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_chainId", params: [] }), signal: AbortSignal.timeout(7000) });
     const data = await response.json();
@@ -124,7 +124,6 @@ async function openNetwork() {
     S.cap = cap; S.events = []; S.oldestBlock = null; S.online = true;
     await refresh();
     if (!S.online) return;
-    await showAccounts();
     banner("Ganache is connected. Browse the store, or connect your wallet to use your rewards.");
     if (!S.address) await connectWallet(false);
   } catch (error) { S.online = false; S.provider?.destroy(); S.provider = null; txt("networkState", "Ganache unavailable"); $("networkDot").className = "status-dot offline"; banner(readableError(error), "bad"); renderControls(); }
@@ -172,12 +171,6 @@ async function refresh() {
     try { await loadEvents(false); } catch { txt("eventRange", "Could not load event history. Refresh to retry."); }
   } catch (error) { S.online = false; txt("networkState", "Connection interrupted"); $("networkDot").className = "status-dot offline"; banner(readableError(error), "bad"); }
   finally { S.refreshing = false; renderControls(); if (S.refreshQueued) { S.refreshQueued = false; setTimeout(() => safe(refresh), 0); } }
-}
-async function showAccounts() {
-  try {
-    const accounts = (await S.provider.send("eth_accounts", [])).slice(0, 3); $("demoAccounts").replaceChildren();
-    accounts.forEach((address, index) => { const row = el("div", undefined, "demo-account"); const copy = el("button", C.short(address), "hash-button"); copy.title = address; copy.addEventListener("click", () => copyText(address)); row.append(el("b", index === 0 ? "A0 · Initial admin" : `A${index} · Student`), copy); $("demoAccounts").append(row); });
-  } catch { txt("demoAccounts", "Public account list is not available from this RPC endpoint."); }
 }
 function productArt(index) {
   const drawings = [
