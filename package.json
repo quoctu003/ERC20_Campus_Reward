@@ -11,6 +11,7 @@
     "test:browser": "node scripts/browser-check.js",
     "frontend:prepare": "node scripts/prepare-frontend.js",
     "postinstall": "node scripts/prepare-frontend.js",
+    "prestart": "node scripts/prepare-frontend.js",
     "start": "node scripts/serve.js",
     "report:build": "python scripts/build-report.py",
     "verify:ganache": "hardhat run scripts/verify-deployment.js --network ganache",
