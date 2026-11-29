@@ -15,4 +15,9 @@ frontend/deployment.previous.json
 .DS_Store
 *.pem
 *.key
+.local-backups/
+.local-validation/
+report/previews/
+report/*.build.*
+__pycache__/
 # Keep measured gas reports and test results as submission evidence.

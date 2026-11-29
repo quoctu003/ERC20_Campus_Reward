@@ -1,92 +1,95 @@
 {
   "network": "ganache",
   "chainId": 1337,
+  "client": "Ganache/v7.7.3/EthereumJS TestRPC/v7.7.3/ethereum-js",
+  "openZeppelinVersion": "5.0.2",
+  "hardhatVersion": "2.28.0",
   "compiler": "0.8.24",
   "evmVersion": "paris",
   "optimizerRuns": 200,
-  "collectedAt": "2026-11-26T03:09:32.101Z",
-  "tokenAddress": "0xDd9338d02F454A932066998Ba7A2c2392daADabA",
-  "storeAddress": "0xF76ecD21d0976eF7Bd953D09640A5BABf95B35b4",
+  "collectedAt": "2026-11-29T05:49:01.077Z",
+  "tokenAddress": "0x89e570317cAB5eB01c5bC142cdbFfB0eA89F69B2",
+  "storeAddress": "0x170650580A1F1770E01E14fcC92Ae113Ecd02497",
   "measurements": [
     {
       "operation": "Deploy CampusToken",
       "gasUsed": "1058333",
-      "txHash": "0xdf63358bdbcbb915a8cba1d18cd805c8cd9f644707baafc16440b198c4213cde"
+      "txHash": "0xbcec922e4a0eda3923aaf01fce0b9bd1dbdb7d50d379313248f90c99264f99dd"
     },
     {
       "operation": "Deploy RewardStore",
       "gasUsed": "1417251",
-      "txHash": "0xbc1fe7f4d5aede37b8354689dbd20ab8acdc06fee4395628b8b46c59ba031669"
+      "txHash": "0x838a14bce802ff6a5a412b12da736ffffc613ef3addfc492f3e2f269cb730949"
     },
     {
       "operation": "Add item",
       "gasUsed": "121924",
-      "txHash": "0xde7e5efb3390e220932843bda6e87ad60aed7d3156495cd9f0a7369fd8e3531d"
+      "txHash": "0x4d11cf0d9480e45ddf5c55320274928989e42d19943260baee05a7fbf8e53b51"
     },
     {
       "operation": "Issue reward (100 CRT)",
       "gasUsed": "76864",
-      "txHash": "0xfcc51db78fc5bf1501d0c7ee0bc1ec957174b80bc48841a4616ccf1f85c4370f"
+      "txHash": "0x3bcea3c3f0b8663278dfd9d7e12cc1511e79ad9c89fc4f701448d91f86753e6b"
     },
     {
       "operation": "Transfer (10 CRT)",
       "gasUsed": "53895",
-      "txHash": "0x2cda9331b8d89ef901901da156b14e01f8764ef60c98d20d1745daa2a049ec8b"
+      "txHash": "0x1154bff9a62e4138a8cfee308f3e1e48b43dd09e8ff977b86d2ed980cce4dca1"
     },
     {
       "operation": "Approve store (20 CRT)",
       "gasUsed": "46435",
-      "txHash": "0x2eae9e1d77388e650a3afca97e76e56a35b564801786394f7f57c1b42233df00"
+      "txHash": "0x3543d72846c022b29d3034fdda97ffe79261c8ee30c8e88e4a58b774eae9dc4c"
     },
     {
       "operation": "Redeem 1 item",
       "gasUsed": "82941",
-      "txHash": "0x7a19cfbf438582b41f24a7907987d39638caf030aba6518aa6702a12aeeb1c81"
+      "txHash": "0xed56bdba2d1bf119af7265bc2ccf1732f2aba619bb9af751e3eb6abefdc0300d"
     },
     {
       "operation": "Restock item",
       "gasUsed": "33393",
-      "txHash": "0x94c7b76c608a2461bdd7d7b85ee1ab6f2a1ef3e90a2bffe8a35a97d72d24b160"
+      "txHash": "0x2dd4b1d6f2bbdfe4fa91805cf688b4df0230d754114b7dafea9de3bf1540dc10"
     },
     {
       "operation": "Update item price",
       "gasUsed": "33191",
-      "txHash": "0x9898c39f4a087317d94ff9bb8098e9305c72bd38bd2545bcd39af9afb9ba86b9"
+      "txHash": "0x548a5e467ee71370308edf52239370336a8331442c3d6222d7c12397348317ce"
     },
     {
       "operation": "Hide item",
       "gasUsed": "28357",
-      "txHash": "0x8ba2f217a877c07008a019c8093d67ffc5cd158baffddca79a7a703d7a385b3e"
+      "txHash": "0x945bc3a65a503641cd36234829f2d226be8e8c978b1735fd6211768269d047c5"
     },
     {
       "operation": "Activate item",
       "gasUsed": "50269",
-      "txHash": "0xfa7c026058e2ac2cc916ed9d733aa14485aa8c75ac536effdecbd2bbde14ae0f"
+      "txHash": "0x51d41e6162449a4fb7e492d175333a1fd04e502ad03e0b1455bd0cfad9dc7887"
     },
     {
       "operation": "Withdraw revenue (20 CRT)",
       "gasUsed": "59731",
-      "txHash": "0xeaac62c6e6a3feaa03e4ef4322fe472c7b9e2d22fb9930b71c80baf918c89283"
+      "txHash": "0x8527f7bd0dfaa078328e75d60a41cfc3fa9924b129ccd504cdc0267c2029e177"
     },
     {
       "operation": "Pause token",
       "gasUsed": "47072",
-      "txHash": "0x5114caacabfbb6c6dddd0d5b8780a48787162dd7f374d3687ff4a1abe48337a5"
+      "txHash": "0xc27c7ae3402ac3f4ae38696016d13795719285d3341373a4dded1802d528e4a6"
     },
     {
       "operation": "Unpause token",
       "gasUsed": "25083",
-      "txHash": "0x77c475171a0934601a6c3f06b62532a4629f116a0fb24e86910270648c10fb2a"
+      "txHash": "0x39ddce842d84ac77a33a70d8aae68e2d89b62426a9df6453693edd070cdd2c3d"
     },
     {
       "operation": "Pause store",
       "gasUsed": "47055",
-      "txHash": "0x277abc2b4bf3a98494de38e6c958bea719db6214c6d9c39046ff3f6dd9461fc2"
+      "txHash": "0xe9b9b3990aa2ec6dc64eb312877ba5846b2f91eeaa60eea86a647ebf823d2509"
     },
     {
       "operation": "Unpause store",
       "gasUsed": "25122",
-      "txHash": "0xb6b4d81f4c7e0421a252b50b6c2a134aa25596ba38b505cf497ed78f4ea357ee"
+      "txHash": "0x50c14e511966e0519a78037455ba823b1ff1c0524181bc7165c1e9172a948c38"
     }
   ],
   "optimization": {
@@ -96,10 +99,10 @@
     "separateGas": "158382",
     "savedGas": "70641",
     "savedPercent": 44.6,
-    "batchTransaction": "0xcebdd2413513b3a01961b74653135e4271606bcc7b5acbb8fb89d539d90f4f4a",
+    "batchTransaction": "0x707d58a14228e7b83728c77dae57b0fa84e026c67ae3c92478d06a63e00f7995",
     "separateTransactions": [
-      "0x3a62f4511bafa602c7aa88218c5d1c1390a7f7e0302f4133db7dc6a3ebfa6ef6",
-      "0x5fb9b1b71333d67c1a39159cbb9d9c30d1432b890abedd66664c2b322e4436e1"
+      "0x7bcc0d2ab02aa78e9d6213a50401aef8000b779dba1d24bd8e40b07d07d18971",
+      "0xf25bd13f90b60637b99a29f37e93935b98d3b02bd1660e9877d009aba8681bb0"
     ],
     "note": "Excludes deployment, reward issuance and allowance setup. Same final token balances and stock; batch emits one order, separate calls emit two."
   }

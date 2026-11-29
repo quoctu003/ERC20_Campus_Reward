@@ -1,130 +1,289 @@
 # ERC-20 Campus Token and Reward Program
 
-**DS441 — Project 2 — Team 9**
+**DS441 · Project 2 · Team 9**
 
-- Đỗ Quốc Tú — Student ID 30219034289
-- Nguyễn Văn Phi — Student ID 30211427959
+| Member | Student ID |
+|---|---|
+| Đỗ Quốc Tú | 30219034289 |
+| Nguyễn Văn Phi | 30211427959 |
 
-**Source repository:** [quoctu003/ERC20_Campus_Reward](https://github.com/quoctu003/ERC20_Campus_Reward)
+University administrators issue **Campus Reward Tokens (CRT)** for attendance and achievements. Students transfer their points and redeem campus items through a store with on-chain inventory. Supply is capped at **1,000,000 CRT**. Independent token and store pause controls support emergency operation.
 
-**Submission files:** [Five-page report (PDF)](report/Team9_ERC20_Report.pdf) · [Editable report (Word)](report/Team9_ERC20_Report.docx) · [Test results](results/test-results.md) · [Gas analysis](results/gas-report.md) · [10-minute demo guide](DEMO_10_MINUTES.md)
+**Submission:** [Six-page report (PDF)](report/Team9_ERC20_Report.pdf) · [Editable report (Word)](report/Team9_ERC20_Report.docx) · [10-minute demo](#9-live-demo) · [Contract tests](results/test-results.json) · [Gas analysis](results/gas-report.json)
 
-Administrators award Campus Reward Tokens (CRT) for attendance or achievements. Students transfer CRT and redeem listed items through a reward store. This project uses Solidity 0.8.24, OpenZeppelin 5.0.2, Hardhat 2.28.0, ethers.js 6.14.0, MetaMask, and local Ganache.
+![Campus Rewards overview](results/screenshots/overview-desktop.png)
 
-## Setup and Run
+*Screenshot from the isolated browser test fixture. Its accounts, inventory and balances differ from the saved Ganache demo.*
 
-Prerequisites: Node.js (22 is the project baseline), npm, Python, Ganache Desktop, and a browser with MetaMask. Internet access is needed to install packages, download the Solidity compiler, and load ethers.js from the frontend CDN.
+## 1. Requirements and implementation
 
-Clone the source repository first:
+| Assignment requirement | Implementation and evidence |
+|---|---|
+| Solidity 0.8.x; Ganache with Hardhat | Solidity 0.8.24; [configuration](hardhat.config.js); [deployment](scripts/deploy.js) |
+| ERC-20 rewards, minting and transfers | [CampusToken.sol](contracts/CampusToken.sol), OpenZeppelin 5.0.2 |
+| Listed items and redemption | [RewardStore.sol](contracts/RewardStore.sol), allowance followed by payment |
+| Cap and pause | ERC20Capped, ERC20Pausable, store Pausable |
+| Events and access control | Reward, catalog, order and treasury events; AccessControl roles |
+| Main tests and at least three failure cases | **30 passing Solidity tests**; [JSON results](results/test-results.json) |
+| Web frontend and MetaMask | [frontend/](frontend/), ethers.js 6.14.0, local RPC, wallet-signed writes |
+| Gas and optimization | [Actual Ganache receipts](results/gas-report.json), quantity batching saves **44.6%** in the recorded comparison |
+| Report and live demonstration | Six-page report and [10-minute runbook](#9-live-demo) |
+
+Additional validation: [7 input tests](results/frontend-tests.json) and [15 Chromium integration checks](results/frontend-tests.json). Browser automation uses an injected EIP-1193 test wallet on a separate Hardhat chain. It does **not** automate the MetaMask extension or its confirmation screens.
+
+## 2. First-time setup
+
+Use PowerShell in the project folder. The recorded run used **Node.js 24.16.0**, npm, Ganache Desktop 7.7.3 and Chrome. Install MetaMask in the browser used for the live demo. Python is needed only to rebuild the report, not to run the website.
+
+### Get and install the project
+
+If you already have this project folder, open it and skip cloning. Otherwise:
 
 ```powershell
 git clone https://github.com/quoctu003/ERC20_Campus_Reward.git
 cd ERC20_Campus_Reward
 ```
 
-1. Start Ganache at `http://127.0.0.1:7545`. Verify its **Chain ID**, which can differ from its Network ID. The current deployment uses `1337`.
-2. From the project root, run:
+Install the locked dependencies and compile:
 
 ```powershell
 npm ci
 npm run compile
 npm run test:report
+npm run test:ui
+```
+
+The first installation and Solidity compiler download need internet access. `npm ci` copies the pinned ethers.js browser build and its license into `frontend/vendor/`. The prepared application uses local scripts and fonts; no CDN is required during the demo.
+
+### Create and save Ganache
+
+1. Open Ganache Desktop. Create a new Ethereum workspace, or save your existing Quickstart workspace.
+2. Name it **Team9_CampusReward**.
+3. Use RPC host `127.0.0.1` and port `7545`. Keep automatic mining enabled.
+4. Verify the **Chain ID**, which is distinct from Ganache's Network ID. This saved deployment uses chain ID **1337**. A Network ID such as `5777` is not necessarily the value MetaMask needs.
+5. Save the workspace and keep it open during the demo.
+
+To query the actual chain ID:
+
+```powershell
+node -e "const {ethers}=require('ethers'); new ethers.JsonRpcProvider('http://127.0.0.1:7545').getNetwork().then(n=>console.log(n.chainId.toString()))"
+```
+
+Ganache Account 0 is the initial administrator. Accounts 1 and 2 are student wallets. Deployment uses Ganache's locally unlocked accounts, so it needs no private key in the repository.
+
+### Deploy once for a new chain
+
+```powershell
 npm run deploy:ganache
 npm run verify:ganache
 ```
 
-The deployment script uses Ganache Account 0 as admin, deploys both contracts, creates four sample items, and writes `frontend/deployment.json` and `frontend/abi/*.json`. It uses unlocked test accounts; private keys are not required in source code.
+Deployment creates the token, store and four products. It writes the addresses, chain ID and RPC URL to `frontend/deployment.json`, plus the ABIs to `frontend/abi/`.
 
-Run deployment only when creating a new demo or after resetting Ganache. Each deployment creates new addresses and starts with zero CRT supply. The committed deployment configuration records a previous local run; it is valid only while that Ganache instance retains the contracts.
+| Initial item | Price | Stock |
+|---|---:|---:|
+| Notebook | 10 CRT | 30 |
+| Canteen Voucher | 25 CRT | 20 |
+| Campus Mug | 45 CRT | 12 |
+| University T-shirt | 100 CRT | 8 |
 
-Keep the same Ganache workspace open during the demonstration. A new or reset Quickstart chain can change both accounts and contract state. Import the current Ganache accounts into MetaMask; renaming an unrelated wallet to "Admin" does not grant it permissions. `npm run verify:ganache` prints the first three current account addresses, their CRT balances, rewarder permissions, and pause status. Its saved evidence contains public addresses only.
+**For an existing saved demo, run `verify:ganache` first and reuse the deployment if verification succeeds.** Deploying again creates new contracts and changes the frontend configuration. Addresses committed to GitHub belong to a particular local workspace; cloning the repository does not clone the blockchain.
 
-3. In a second terminal, start the website:
+### Connect MetaMask once
+
+1. Add a custom network: **Ganache Local**, RPC `http://127.0.0.1:7545`, actual chain ID (normally `1337`), currency **ETH**. Leave the explorer URL empty.
+2. Open Ganache Account 0's details. Import its private key using MetaMask's account import option. Repeat for Accounts 1 and 2. Use only Ganache test accounts; keep keys and mnemonic phrases out of screenshots, source files and GitHub.
+3. Name the wallets **Admin A0**, **Student A1**, **Student A2**. Compare the complete public addresses with Ganache. Renaming another wallet does not give it a contract role.
+4. Start the website:
 
 ```powershell
-cd frontend
-python -m http.server 5500
+npm start
 ```
 
-Open **http://127.0.0.1:5500**. On Windows, use `py` if `python` is unavailable. Use port `5501` if `5500` is occupied. Serve the page over HTTP, rather than opening the HTML file directly.
+5. Open **http://127.0.0.1:5500**. Keep the terminal running. Click **Connect wallet**, then allow the selected account in MetaMask. If another imported account is not available to the site, enable it in MetaMask's connected-account permissions.
+6. Select **Demo guide** to compare deployment and account addresses. The app refreshes roles and balances when MetaMask changes accounts.
+7. Optionally import CRT as a custom token in MetaMask using the **CampusToken address** shown in Demo guide, symbol `CRT`, decimals `18`. The website shows balances without this optional import.
 
-4. Add Ganache to MetaMask using the RPC URL and verified Chain ID. Import Ganache Account 0 for admin actions and Accounts 1/2 for student actions on your own computer. Click **Select Ganache**, then **Connect MetaMask**. Reconnect after switching accounts.
+Every write opens an application review dialog before MetaMask confirmation. Ganache test ETH pays gas; CRT pays for campus rewards.
 
-To customize the RPC endpoint, copy `.env.example` to `.env` and change `GANACHE_RPC_URL`. Solidity targets EVM **paris** with the optimizer enabled for **200 runs**.
+## 3. Close, save and reopen the demo
 
-Only local test ETH is used. Keep private keys and recovery phrases out of source control and screenshots.
+**You do not need to import private keys every time.** MetaMask keeps imported accounts in the same browser profile. Unlock it with its password when needed.
 
-## Requirements and Project Files
+At the end of a session:
 
-| Requirement | Implementation / evidence |
+1. Wait for pending transactions to finish.
+2. Confirm Ganache is saved as **Team9_CampusReward**.
+3. Press `Ctrl+C` in the website terminal.
+4. Close Ganache normally. Do not reset or delete the workspace.
+
+Next time:
+
+1. Open Ganache → the same saved **Team9_CampusReward** workspace.
+2. Open the same browser profile, unlock MetaMask and select **Ganache Local**.
+3. Open PowerShell in this project folder:
+
+```powershell
+npm run verify:ganache
+npm start
+```
+
+4. Open **http://127.0.0.1:5500**. Use `Ctrl+F5` after frontend updates. Connect the account if asked, then select the role needed for the demonstration.
+
+Balances, orders and stock continue from the saved blockchain. Importing keys does not save blockchain state. Reinstalling/resetting MetaMask, using another browser profile or changing Ganache accounts may require importing the relevant test accounts again.
+
+## 4. Use the application
+
+| Screen | Actions |
 |---|---|
-| ERC-20 rewards and student transfers | `contracts/CampusToken.sol`: `issueReward`, standard `transfer`, 18 decimals |
-| Supply cap and pause | 1,000,000 CRT cap; authorized token and store pause/unpause |
-| Listed items and redemption | `contracts/RewardStore.sol`: catalog, price, stock, allowance and `redeem(itemId, quantity)` |
-| Access control | `AccessControl`: admin, rewarder, pauser, and store manager roles |
-| Events for important changes | Transfer, Approval, RewardIssued, catalog/inventory events, RewardRedeemed, TreasuryWithdrawal, Paused/Unpaused, role events |
-| Hardhat deployment to Ganache | `scripts/deploy.js`; `results/deployment-verification.json` |
-| Main-function and failure tests | `test/CampusRewards.test.js`; `results/test-results.md`: 16 passed, zero failed |
-| HTML/JS + ethers.js + MetaMask | `frontend/index.html`, `app.js`, `styles.css`, ABI and deployment configuration |
-| Measured gas and optimization | `scripts/gas-report.js`; `results/gas-report.md` and `.json` |
-| 4–6 page report | `report/Team9_ERC20_Report.pdf`: five pages, with design, embedded diagram, security, gas and deployed addresses; editable `.docx` included |
-| Ten-minute Ganache demonstration | [DEMO_10_MINUTES.md](DEMO_10_MINUTES.md) |
-| Remix support | [REMIX_GANACHE_GUIDE.md](REMIX_GANACHE_GUIDE.md); optional bundle generated with `npm run remix:prepare` |
+| Overview | Balance, supply/cap, test ETH and allowance; transfer CRT; revoke allowance |
+| Reward store | Search loaded items, filter availability, set quantity, review, approve if required, redeem |
+| Activity | Filter events, inspect receipt gas, export loaded events as JSON, load older blocks |
+| Administration | Issue rewards; list/restock/reprice/hide/reactivate items; withdraw treasury; pause/resume |
+| Demo guide | Deployment/accounts, presentation sequence and failure cases |
 
-`package-lock.json` pins dependencies for reproducible installation. `node_modules/`, `artifacts/`, `cache/`, the optional `remix/` bundle, logs, and distribution ZIPs are generated locally and are excluded from the source repository.
+An insufficient allowance triggers **Approve** for the exact order total, followed by **Redeem**. Confirm both. Existing sufficient allowance is reused. Cancelling after approval leaves that allowance until spent or revoked. Redemption sends CRT to the store; it does not burn tokens.
 
-## Architecture and Security
+Token pause blocks minting and transfers, including redemption payment and treasury withdrawal; approvals remain possible. Store pause blocks redemption only. Catalog management and other token transfers remain available.
+
+## 5. Design and security boundaries
 
 ```mermaid
 flowchart LR
-    Users[Admin / Students] --> UI[HTML + ethers.js]
-    UI --> Wallet[MetaMask]
-    Wallet --> RPC[Ganache RPC]
-    RPC --> Token[CampusToken]
-    RPC --> Store[RewardStore]
-    Store -->|transferFrom after approval| Token
+    Admin[University admin] -->|issueReward| Token[CampusToken]
+    Student[Student wallet] -->|transfer / approve| Token
+    Student -->|redeem item and quantity| Store[RewardStore]
+    Manager[Store manager] -->|catalog / treasury| Store
+    Store -->|SafeERC20 transferFrom| Token
+    Web[Web UI and ethers.js] -->|signed writes| Wallet[MetaMask]
+    Wallet --> Chain[Local Ganache]
 ```
 
-One CRT equals `10^18` base units. The website accepts normal CRT amounts, while direct contract calls use base units. Students approve the required spending allowance before redemption; the website requests approval when necessary.
+CampusToken inherits ERC20, ERC20Capped, ERC20Pausable and AccessControl. RewardStore uses AccessControl, Pausable, ReentrancyGuard and SafeERC20; its token address is immutable. Role grants and revocations are available through inherited AccessControl functions; the UI focuses on daily operations.
 
-Permissions are enforced in Solidity with `onlyRole`. The token uses `ERC20Capped` and `ERC20Pausable`; the store uses `SafeERC20` and `ReentrancyGuard`. Stock is updated before the external token transfer, and failed transfers revert the complete transaction. Administrators retain powerful mint, pause, inventory, and treasury permissions. Physical reward delivery is handled off-chain. This educational implementation has not been audited for production.
+The contracts enforce permissions independently of UI controls. Failed payments roll back stock, order IDs and balances. All major changes have events. OpenZeppelin 5.0.2 emits Approval for explicit approvals but not again when transferFrom spends allowance.
 
-## Tests and Gas Evidence
+The rewarder is trusted to verify attendance and avoid duplicate rewards; there is no student registry. Physical collection and disputes are off-chain. Reasons and transaction data are readable on the local chain. The UI rechecks quotes, but `redeem` has no maximum-price or deadline parameter: the manager can change the execution price before mining, subject to balance and allowance. The report explains these limitations and proposed improvements.
+
+## 6. Reproduce the evidence
 
 ```powershell
 npm run test:report
+npm run test:ui
+npm run test:browser
 npm run gas:ganache
+npm run verify:ganache
 ```
 
-`test:report` runs on an isolated Hardhat network and saves the result in `results/test-results.md`. `npm test` runs the same suite without writing a report. Failure cases include unauthorized reward issuance, cap overflow, missing allowance, invalid inputs/items, insufficient stock, paused operations, and unauthorized treasury withdrawals.
+- `test:report`: 30 tests on an isolated Hardhat chain; JSON results. Covers successful operations, unauthorized calls, cap overflow, funds/allowance, items, stock, pause and rollback.
+- `test:ui`: 7 pure validation tests; JSON results.
+- `test:browser`: 15 checks in a separate headless Chromium profile and temporary Hardhat node on port `18546`. Requires Chrome/Chromium, or `CHROME_PATH` set to its executable. Does not use your MetaMask profile or change the Ganache demo. Screenshots go to `results/screenshots/`.
+- `gas:ganache`: independent measurement contracts and actual receipt data. Advances Ganache blocks and spends test ETH; leaves frontend addresses and demo contract state unchanged.
+- `verify:ganache`: read-only checks of runtime, constructor data, metadata, token linkage and initial roles; saves a consistent snapshot and source hashes.
 
-`gas:ganache` deploys independent measurement contracts and records confirmed `receipt.gasUsed` values. It does not change the frontend deployment. `gas:local` is available for in-memory measurements; both commands overwrite the gas reports, so confirm the recorded network before using the results.
+Batching compares `redeem(1, 2)` (**87,741 gas**) with two `redeem(1, 1)` calls (**158,382 gas**) from equivalent starting states: **70,641 gas saved (44.6%)**. Setup costs are excluded. Final balances and stock match; the batch creates one order instead of two. Gas varies with inputs and storage state.
 
-The included Ganache comparison measured **87,741 gas** for one `redeem(1, 2)` call versus **158,382 gas** for two `redeem(1, 1)` calls: **44.6% saved**. Each fixture starts with identical balances, allowance, price, and stock. The batch uses one stock update and token transfer; it produces one order instead of two. Setup costs are excluded. Exact savings vary with storage state and inputs.
+The saved snapshot has **200 CRT supply**, **10 CRT in the store**, and **29 Notebooks**. A0/A1/A2 hold **0/0/190 CRT**. See [deployment verification](results/deployment-verification.json) for its block, timestamp and addresses. These values change during subsequent demos.
 
-The Markdown gas report is the readable summary; its JSON companion preserves transaction hashes and benchmark details. Deployment evidence is in `results/deployment-verification.json`. Ganache resets erase the on-chain transactions, while the saved files remain historical evidence. Update the report after changing contracts, addresses, or measurement settings.
+## 7. Rebuild the report
 
-Before publication on November 26, 2026, all 16 automated tests were rerun successfully. The saved Ganache deployment and gas receipts describe the earlier run recorded in those files. Ganache was offline during the publication check, so those transactions could not be verified again against the local chain. Start the original Ganache workspace and run `npm run verify:ganache`, or deploy again and regenerate the evidence for a new workspace.
-
-## Demo and Submission
-
-Follow [DEMO_10_MINUTES.md](DEMO_10_MINUTES.md): issue 200 CRT to A1, transfer 20 CRT to A2, approve and redeem one Notebook, then show a rejection and pause/unpause. Use Remix to operate the same contracts if desired; the required deployment evidence remains from Hardhat on Ganache.
-
-Submit this repository URL with its README, saved test and gas results, and the five-page PDF. The Word file is the editable report source. Complete the live MetaMask demo. Capture screenshots from your actual run using the checklist in the demo guide; create `screenshots/` when adding evidence.
-
-To publish later updates to this repository:
+The PDF is the six-page submission; Word is editable. Both use the same English content and measured evidence. After refreshing the results:
 
 ```powershell
-git add .
-git commit -m "Prepare campus rewards submission"
-git push -u origin main
+python -m pip install -r report/requirements.txt
+npm run report:build
 ```
 
-The repository remote is `https://github.com/quoctu003/ERC20_Campus_Reward.git`.
+The generator needs Arial (Windows) or DejaVu Sans (Linux), validates evidence/source hashes and refuses to publish a PDF outside its six-page layout. Close the report in Word if Windows prevents replacement. Rebuilding is optional when using the committed report.
 
-## References
+## 8. Troubleshooting
 
-- [OpenZeppelin ERC-20](https://docs.openzeppelin.com/contracts/5.x/api/token/erc20)
-- [OpenZeppelin Access Control](https://docs.openzeppelin.com/contracts/5.x/access-control)
-- [Hardhat v2 Configuration](https://v2.hardhat.org/hardhat-runner/docs/config)
-- [ethers.js v6](https://docs.ethers.org/v6/)
+| Symptom | Action |
+|---|---|
+| Ganache unavailable | Open the saved workspace; check `127.0.0.1:7545`; reconnect through the network button. |
+| Wrong chain | Select Ganache Local; compare its Chain ID with `deployment.json`. |
+| Missing code / verification fails | Check the workspace first. After a deliberate chain reset, deploy again, refresh and update MetaMask's CRT address. |
+| Admin controls disabled | Compare the selected address with Ganache A0; a wallet name is insufficient. |
+| Account does not switch in the site | Permit it in MetaMask's site permissions, then reconnect. |
+| Port 5500 occupied | Open the existing server, or set `$env:PORT = '5501'`, run `npm start` and use that port. |
+| Approval succeeded, no order | Complete Redeem or revoke unused allowance. Approval alone is not a purchase. |
+| Stale nonce after deliberate reset | Use the correct deployment and clear local activity/nonce data for the test account if necessary; do not reset the entire wallet as a routine fix. |
+| Browser tests cannot launch | Set `CHROME_PATH` or allow the test process to launch its isolated browser. Port `18546` must be free. |
+
+The project uses one deployment workflow: Hardhat + Ganache.
+
+## 9. Live demo
+
+**Project 2: ERC-20 Campus Token and Reward Program**
+
+Suggested speaking split: Đỗ Quốc Tú (30219034289) introduces the design and administration; Nguyễn Văn Phi (30211427959) presents the student flow, test evidence and gas analysis. Both explain limitations and answer questions.
+
+### Before presenting
+
+1. Open saved Ganache workspace **Team9_CampusReward**, RPC `http://127.0.0.1:7545`, chain ID `1337`.
+2. Run `npm run verify:ganache`, then `npm start`. Reuse an existing website server if one is already running.
+3. Open `http://127.0.0.1:5500` and press `Ctrl+F5`. Unlock MetaMask, select Ganache Local, and allow A0/A1/A2 for this site.
+4. Open **Demo guide**. Compare public addresses with Ganache. A0 is the initial admin; A1/A2 are students. Keep private-key and mnemonic screens closed.
+5. Check that token/store are active, Notebook costs 10 CRT and has stock, wallets have test ETH, and the cap permits another 200 CRT reward.
+6. Note initial balances, supply, treasury and stock. The checked-in snapshot has A0/A1/A2 = **0/0/190 CRT**, supply **200 CRT**, treasury **10 CRT**, Notebook stock **29**. Rehearsals change this state.
+7. Keep the report PDF, `results/test-results.json`, `results/gas-report.json` and GitHub in nearby tabs. Generate evidence before presenting; do not install dependencies during the demo.
+
+### Presentation sequence
+
+| Time | Presenter | Action and explanation |
+|---|---|---|
+| 0:00–1:00 | Tú | Introduce attendance/achievement rewards and the team. Show Overview and the 1,000,000 CRT cap. |
+| 1:00–2:00 | Tú | Show the contract diagram and Demo guide addresses. Explain token ledger, store inventory, roles and events. |
+| 2:00–4:00 | Tú | Select A0. Administration → Issue a reward: paste A1, amount **200**, reason **Attendance**. Review and sign in MetaMask. Show `RewardIssued` and the receipt. |
+| 4:00–4:50 | Phi | Select A1 and wait for the Student badge. Overview → Transfer CRT: A2, **20**. Review/sign; show `Transfer` in Activity. |
+| 4:50–6:00 | Phi | Reward store → Notebook, quantity **1** → Review order. Confirm **Approve** if required, then **Redeem**. Show `RewardRedeemed`, actual gas, reduced stock and treasury. |
+| 6:00–7:00 | Tú | As A1, show disabled admin controls. Explain direct contract authorization tests. As A0, Pause token → review/sign. Show paused state and blocked transfer controls; Resume token. |
+| 7:00–8:00 | Tú | Explain Close store/Open store: only redemption is paused. Show inventory and treasury features without changing the rehearsed price. |
+| 8:00–9:00 | Phi | Present **30 passing contract tests**: unauthorized mint, cap overflow, insufficient allowance and payment rollback. Mention 7 input tests and 15 browser checks, including the test-wallet limitation. |
+| 9:00–10:00 | Both | Show gas receipts and batching: 87,741 vs 158,382 gas, saving 44.6%. Explain physical delivery, trusted reward issuance and the price-change limitation. Show the report and repository. |
+
+### Verify changes from the starting state
+
+For this sequence, with a 10 CRT Notebook and no other transactions:
+
+| Field | Change |
+|---|---:|
+| A1 balance | +170 CRT: +200 reward −20 transfer −10 purchase |
+| A2 balance | +20 CRT |
+| Store treasury | +10 CRT |
+| Total supply | +200 CRT |
+| Notebook stock | −1 |
+| Completed orders | +1 |
+
+From the checked-in snapshot, the result is A1 **170**, A2 **210**, treasury **20**, supply **400** and stock **28**. After earlier rehearsals, use the new starting values instead. Do not reset the workspace just to match these example numbers.
+
+Click a transaction hash in **Activity** to inspect result, block, sender, recipient, gas and test ETH fee. A reward produces both a mint `Transfer` event and `RewardIssued`; these are two events from one transaction.
+
+### Explain failure cases accurately
+
+- **Unauthorized reward:** a student lacks `REWARDER_ROLE`. Direct calls revert with an authorization error. Disabled buttons are a usability feature, not the security boundary.
+- **Cap overflow:** exceeding 1,000,000 CRT reverts without changing supply or the recipient balance.
+- **Insufficient allowance or CRT:** redemption reverts; inventory, balances and the next order ID remain unchanged.
+- **Paused or unavailable item:** token pause blocks token movement; store pause blocks redemption. Hidden items, zero quantities and insufficient stock are rejected.
+
+Present saved tests as evidence of rejected contract calls. Do not claim a disabled button sent a reverting transaction. Browser automation uses an injected test wallet; this live presentation is the MetaMask demonstration.
+
+### Questions to rehearse
+
+**Why ERC-20?** It provides a standard balance, transfer and allowance interface for wallets.
+
+**Why two transactions for a first purchase?** Approval authorizes a bounded payment; redemption requests the item and collects CRT. A sufficient existing allowance skips approval.
+
+**Are redeemed tokens burned?** No. They move to the store treasury and can be withdrawn by an authorized manager.
+
+**What if redemption is cancelled after approval?** Allowance remains until spent or revoked from Overview.
+
+**How do cap and pause work together?** The token's `_update` override calls `super`, preserving both inherited checks.
+
+**What was optimized?** Redeeming several units in one call avoids repeated transaction work. The controlled experiment saves 44.6%, excludes setup, and creates one order rather than two.
+
+**What is still trusted?** Rewarders validate attendance; managers set prices; staff deliver goods. There is no duplicate-reward registry or maximum-price/deadline argument. UI checks cannot guarantee a pending order's execution price.
+
+### Finish and reopen later
+
+Wait for confirmations, leave both contracts active and press `Ctrl+C` in the website terminal. Close the saved Ganache workspace normally. Next time reopen it, unlock the same MetaMask profile, run `npm run verify:ganache` and `npm start`. There is no need to reimport the same keys or redeploy simply to resume saved state.

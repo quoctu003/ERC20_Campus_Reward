@@ -83,6 +83,9 @@ async function main() {
   const chainId = Number((await ethers.provider.getNetwork()).chainId);
   const data = {
     network: network.name, chainId,
+    client: await ethers.provider.send("web3_clientVersion", []),
+    openZeppelinVersion: require("@openzeppelin/contracts/package.json").version,
+    hardhatVersion: require("hardhat/package.json").version,
     compiler: "0.8.24", evmVersion: "paris", optimizerRuns: 200,
     collectedAt: new Date().toISOString(),
     tokenAddress: await token.getAddress(), storeAddress: await store.getAddress(),
@@ -91,23 +94,6 @@ async function main() {
   const folder = path.resolve(__dirname, "../results");
   fs.mkdirSync(folder, { recursive: true });
   fs.writeFileSync(path.join(folder, "gas-report.json"), JSON.stringify(data, null, 2) + "\n");
-  const markdown = [
-    `# Actual transaction gas – ${network.name} (chain ${chainId})`,
-    `Compiler 0.8.24, EVM paris, optimizer enabled (200 runs).`,
-    `Run generated: ${data.collectedAt}`,
-    "", "| Operation | gasUsed |", "|---|---:|",
-    ...rows.map((r) => `| ${r.operation} | ${r.gasUsed} |`),
-    "", "Gas values are collected from actual transaction receipts, not estimates.",
-    "Values change with storage state, compiler and network conditions.",
-    "", "## Measured Optimization", "", optimization.description, "", optimization.initialState, "",
-    `- One redeem(1, 2): ${optimization.batchGas} gas.`,
-    `- Two redeem(1, 1) calls: ${optimization.separateGas} gas in total.`,
-    `- Saved: ${optimization.savedGas} gas (${optimization.savedPercent}%).`,
-    "", optimization.note, "",
-    "Transaction hashes and measurement contract addresses are preserved in gas-report.json.",
-    "These are independent measurement contracts; frontend/deployment.json is unchanged."
-  ].join("\n") + "\n";
-  fs.writeFileSync(path.join(folder, "gas-report.md"), markdown);
   console.table(rows.map(({ operation, gasUsed }) => ({ operation, gasUsed })));
   console.log("Saved:", path.join(folder, "gas-report.json"));
   console.log("Include measured values in the report only after running this script.");
