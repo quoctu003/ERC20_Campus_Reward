@@ -9,7 +9,7 @@ DS441 · Project 2 · Team 9
 
 A campus points system on Ganache. University administrators issue Campus Reward Tokens (CRT) for attendance and achievements. Students transfer points and spend them on listed items. Supply is capped at **1,000,000 CRT**.
 
-[Report (PDF, 5 pages)](report/Team9_ERC20_Report.pdf) · [Word report](report/Team9_ERC20_Report.docx) · [Test results](results/test-results.json) · [Gas measurements](results/gas-report.json)
+[Report (Word)](report/Team9_ERC20_Report.docx) · [Test results](results/test-results.json) · [Gas measurements](results/gas-report.json)
 
 ![Campus Rewards](results/screenshots/overview-desktop.png)
 
@@ -17,7 +17,7 @@ A campus points system on Ganache. University administrators issue Campus Reward
 
 ## Setup
 
-Requirements: Node.js **24**, npm, Ganache Desktop, Chrome and MetaMask. Tested with Node.js 24.16.0 and Ganache 7.7.3. Python is only needed to rebuild the report.
+Requirements: Node.js **24**, npm, Ganache Desktop, Chrome and MetaMask. Tested with Node.js 24.16.0 and Ganache 7.7.3.
 
 ```powershell
 git clone https://github.com/quoctu003/ERC20_Campus_Reward.git
@@ -65,7 +65,7 @@ To stop, wait for pending transactions, press `Ctrl+C` in the website terminal a
 | `frontend/` | Overview, Reward store, Activity and Administration; ethers.js and MetaMask |
 | `test/` and `scripts/` | Contract tests, frontend checks, deployment and local tooling |
 | `results/` | Test results, deployment verification and measured gas |
-| `report/` | Technical report in PDF and Word, with its build script |
+| `report/` | One editable Word report |
 
 The contracts use Solidity **0.8.24**, OpenZeppelin **5.0.2** and Hardhat **2.28.0**, targeting the Paris EVM. The frontend uses ethers.js **6.14.0**. Administrative changes emit events and require contract roles.
 
@@ -91,12 +91,7 @@ Contract and browser tests use isolated Hardhat networks. Browser checks require
 
 In the recorded comparison, one `redeem(1, 2)` used **87,741 gas**, while two `redeem(1, 1)` calls used **158,382 gas**: **44.6% saved**. Both produce the same balances and stock; the batch creates one order instead of two. Setup costs are excluded. Gas varies with inputs and storage state.
 
-The report covers design, the contract diagram, security, tests and gas analysis. To rebuild it from the results:
-
-```powershell
-python -m pip install -r report/requirements.txt
-npm run report:build
-```
+The Word report covers design, the contract diagram, security, tests and gas analysis. Edit it directly in Word and keep the final report within the required 4–6 pages.
 
 The course also requires a **10-minute live demonstration on Ganache**.
 
