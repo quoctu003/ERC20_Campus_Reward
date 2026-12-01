@@ -6,6 +6,7 @@ coverage.json
 dist/
 remix/
 ~$*
+~WRL*.tmp
 .env
 .env.*
 !.env.example
