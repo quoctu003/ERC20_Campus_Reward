@@ -13,7 +13,7 @@
     "postinstall": "node scripts/prepare-frontend.js",
     "prestart": "node scripts/prepare-frontend.js",
     "start": "node scripts/serve.js",
-    "report:build": "python scripts/build-report.py",
+    "report:build": "python report/build.py",
     "verify:ganache": "hardhat run scripts/verify-deployment.js --network ganache",
     "deploy:ganache": "hardhat run scripts/deploy.js --network ganache",
     "gas:local": "hardhat run scripts/gas-report.js --network hardhat",
