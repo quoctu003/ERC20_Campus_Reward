@@ -20,16 +20,37 @@ async function main() {
 
   const token = await ethers.deployContract("CampusToken", [admin.address]);
   await token.waitForDeployment();
-  const tokenReceipt = await ethers.provider.getTransactionReceipt(token.deploymentTransaction().hash);
-  rows.push({ operation: "Deploy CampusToken", gasUsed: tokenReceipt.gasUsed.toString(), txHash: token.deploymentTransaction().hash });
-  const store = await ethers.deployContract("RewardStore", [await token.getAddress(), admin.address]);
+  const tokenReceipt = await ethers.provider.getTransactionReceipt(
+    token.deploymentTransaction().hash,
+  );
+  rows.push({
+    operation: "Deploy CampusToken",
+    gasUsed: tokenReceipt.gasUsed.toString(),
+    txHash: token.deploymentTransaction().hash,
+  });
+  const store = await ethers.deployContract("RewardStore", [
+    await token.getAddress(),
+    admin.address,
+  ]);
   await store.waitForDeployment();
-  const storeReceipt = await ethers.provider.getTransactionReceipt(store.deploymentTransaction().hash);
-  rows.push({ operation: "Deploy RewardStore", gasUsed: storeReceipt.gasUsed.toString(), txHash: store.deploymentTransaction().hash });
+  const storeReceipt = await ethers.provider.getTransactionReceipt(
+    store.deploymentTransaction().hash,
+  );
+  rows.push({
+    operation: "Deploy RewardStore",
+    gasUsed: storeReceipt.gasUsed.toString(),
+    txHash: store.deploymentTransaction().hash,
+  });
   await measure("Add item", store.addItem("Notebook", CRT(20), 10));
-  await measure("Issue reward (100 CRT)", token.issueReward(studentA.address, CRT(100), "Attendance"));
+  await measure(
+    "Issue reward (100 CRT)",
+    token.issueReward(studentA.address, CRT(100), "Attendance"),
+  );
   await measure("Transfer (10 CRT)", token.connect(studentA).transfer(studentB.address, CRT(10)));
-  await measure("Approve store (20 CRT)", token.connect(studentA).approve(await store.getAddress(), CRT(20)));
+  await measure(
+    "Approve store (20 CRT)",
+    token.connect(studentA).approve(await store.getAddress(), CRT(20)),
+  );
   await measure("Redeem 1 item", store.connect(studentA).redeem(1, 1));
   await measure("Restock item", store.restockItem(1, 5));
   await measure("Update item price", store.updateItemPrice(1, CRT(25)));
@@ -58,38 +79,48 @@ async function main() {
   const batchReceipt = await (await batch.store.connect(studentA).redeem(1, 2)).wait();
   const singleReceipts = [
     await (await single.store.connect(studentA).redeem(1, 1)).wait(),
-    await (await single.store.connect(studentA).redeem(1, 1)).wait()
+    await (await single.store.connect(studentA).redeem(1, 1)).wait(),
   ];
   const separateGas = singleReceipts.reduce((sum, r) => sum + r.gasUsed, 0n);
   for (const f of [batch, single]) {
-    if ((await f.store.items(1)).stock !== 8n ||
-        (await f.token.balanceOf(studentA.address)) !== CRT(60) ||
-        (await f.token.balanceOf(await f.store.getAddress())) !== CRT(40)) {
+    if (
+      (await f.store.items(1)).stock !== 8n ||
+      (await f.token.balanceOf(studentA.address)) !== CRT(60) ||
+      (await f.token.balanceOf(await f.store.getAddress())) !== CRT(40)
+    ) {
       throw new Error("Optimization comparison ended with incorrect balances or stock.");
     }
   }
   const optimization = {
     description: "Redeem two units of one item in one call versus two single-unit calls",
-    initialState: "Each fixture: 100 CRT student balance, 100 CRT allowance, 10 units in stock, 20 CRT unit price",
+    initialState:
+      "Each fixture: 100 CRT student balance, 100 CRT allowance, 10 units in stock, 20 CRT unit price",
     batchGas: batchReceipt.gasUsed.toString(),
     separateGas: separateGas.toString(),
     savedGas: (separateGas - batchReceipt.gasUsed).toString(),
-    savedPercent: Number((Number(separateGas - batchReceipt.gasUsed) * 100 / Number(separateGas)).toFixed(2)),
+    savedPercent: Number(
+      ((Number(separateGas - batchReceipt.gasUsed) * 100) / Number(separateGas)).toFixed(2),
+    ),
     batchTransaction: batchReceipt.hash,
-    separateTransactions: singleReceipts.map(r => r.hash),
-    note: "Excludes deployment, reward issuance and allowance setup. Same final token balances and stock; batch emits one order, separate calls emit two."
+    separateTransactions: singleReceipts.map((r) => r.hash),
+    note: "Excludes deployment, reward issuance and allowance setup. Same final token balances and stock; batch emits one order, separate calls emit two.",
   };
 
   const chainId = Number((await ethers.provider.getNetwork()).chainId);
   const data = {
-    network: network.name, chainId,
+    network: network.name,
+    chainId,
     client: await ethers.provider.send("web3_clientVersion", []),
     openZeppelinVersion: require("@openzeppelin/contracts/package.json").version,
     hardhatVersion: require("hardhat/package.json").version,
-    compiler: "0.8.24", evmVersion: "paris", optimizerRuns: 200,
+    compiler: "0.8.24",
+    evmVersion: "paris",
+    optimizerRuns: 200,
     collectedAt: new Date().toISOString(),
-    tokenAddress: await token.getAddress(), storeAddress: await store.getAddress(),
-    measurements: rows, optimization
+    tokenAddress: await token.getAddress(),
+    storeAddress: await store.getAddress(),
+    measurements: rows,
+    optimization,
   };
   const folder = path.resolve(__dirname, "../results");
   fs.mkdirSync(folder, { recursive: true });
@@ -99,4 +130,7 @@ async function main() {
   console.log("Include measured values in the report only after running this script.");
 }
 
-main().catch((error) => { console.error(error); process.exitCode = 1; });
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

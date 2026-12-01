@@ -1,6 +1,6 @@
 {
   "network": "hardhat",
-  "generatedAt": "2026-12-01T02:49:46.220Z",
+  "generatedAt": "2026-12-01T02:58:57.905Z",
   "nodeVersion": "v24.16.0",
   "hardhatVersion": "2.28.0",
   "stats": {
@@ -9,25 +9,25 @@
     "passes": 30,
     "pending": 0,
     "failures": 0,
-    "start": "2026-12-01T02:49:40.556Z",
-    "end": "2026-12-01T02:49:46.219Z",
-    "duration": 5663
+    "start": "2026-12-01T02:58:50.855Z",
+    "end": "2026-12-01T02:58:57.902Z",
+    "duration": 7047
   },
   "tests": [
     {
       "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles starts with capped, zero-supply CRT and explicit admin roles",
       "state": "passed",
-      "durationMs": 102
+      "durationMs": 88
     },
     {
       "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles rewards attendance and emits an audit event",
       "state": "passed",
-      "durationMs": 88
+      "durationMs": 167
     },
     {
       "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles allows students to transfer ERC-20 tokens",
       "state": "passed",
-      "durationMs": 64
+      "durationMs": 131
     },
     {
       "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles rejects minting by users without REWARDER_ROLE",
@@ -37,132 +37,132 @@
     {
       "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles rejects invalid reward arguments",
       "state": "passed",
-      "durationMs": 21
+      "durationMs": 80
     },
     {
       "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles caps the maximum supply",
       "state": "passed",
-      "durationMs": 11
+      "durationMs": 38
     },
     {
       "title": "Team 9 | CampusToken + RewardStore ERC-20, rewards, and roles pauses minting and transfers until authorized unpause",
       "state": "passed",
-      "durationMs": 82
+      "durationMs": 71
     },
     {
       "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions restricts product management to the manager",
       "state": "passed",
-      "durationMs": 32
+      "durationMs": 21
     },
     {
       "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions rejects invalid products and unknown item IDs",
       "state": "passed",
-      "durationMs": 33
+      "durationMs": 29
     },
     {
       "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions requires ERC-20 allowance before a redemption",
       "state": "passed",
-      "durationMs": 10
+      "durationMs": 11
     },
     {
       "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions debits tokens, reduces stock, and emits redemption event",
       "state": "passed",
-      "durationMs": 43
+      "durationMs": 33
     },
     {
       "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions rejects out-of-stock and zero-quantity redemptions",
       "state": "passed",
-      "durationMs": 28
+      "durationMs": 22
     },
     {
       "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions rejects inactive items, allows restock and price changes",
       "state": "passed",
-      "durationMs": 32
+      "durationMs": 33
     },
     {
       "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions pauses only store purchases with authorized manager",
       "state": "passed",
-      "durationMs": 27
+      "durationMs": 31
     },
     {
       "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions prevents redemption while CRT itself is paused",
       "state": "passed",
-      "durationMs": 13
+      "durationMs": 17
     },
     {
       "title": "Team 9 | CampusToken + RewardStore Reward catalog and redemptions allows manager to withdraw spent token treasury",
       "state": "passed",
-      "durationMs": 34
+      "durationMs": 45
     },
     {
       "title": "Campus Rewards | security and accounting rejects zero administrators and invalid token dependencies at deployment",
       "state": "passed",
-      "durationMs": 68
+      "durationMs": 109
     },
     {
       "title": "Campus Rewards | security and accounting enforces the exact authorization error for unauthorized reward issuance",
       "state": "passed",
-      "durationMs": 29
+      "durationMs": 66
     },
     {
       "title": "Campus Rewards | security and accounting grants and revokes reward authority without granting pause authority",
       "state": "passed",
-      "durationMs": 105
+      "durationMs": 294
     },
     {
       "title": "Campus Rewards | security and accounting prevents students from granting themselves administrative roles",
       "state": "passed",
-      "durationMs": 46
+      "durationMs": 94
     },
     {
       "title": "Campus Rewards | security and accounting rejects a cap overflow without changing supply or the recipient balance",
       "state": "passed",
-      "durationMs": 13
+      "durationMs": 21
     },
     {
       "title": "Campus Rewards | security and accounting rejects insufficient-balance transfers and the zero recipient",
       "state": "passed",
-      "durationMs": 24
+      "durationMs": 35
     },
     {
       "title": "Campus Rewards | security and accounting rolls back stock, order ID, allowance and balances if payment lacks funds",
       "state": "passed",
-      "durationMs": 18
+      "durationMs": 21
     },
     {
       "title": "Campus Rewards | security and accounting rolls back an order when the spending allowance is too small",
       "state": "passed",
-      "durationMs": 39
+      "durationMs": 32
     },
     {
       "title": "Campus Rewards | security and accounting consumes exact allowance and preserves total supply during redemption",
       "state": "passed",
-      "durationMs": 52
+      "durationMs": 38
     },
     {
       "title": "Campus Rewards | security and accounting handles the final stock unit and rejects the next order",
       "state": "passed",
-      "durationMs": 21
+      "durationMs": 25
     },
     {
       "title": "Campus Rewards | security and accounting emits meaningful catalog events and rejects invalid inventory updates",
       "state": "passed",
-      "durationMs": 58
+      "durationMs": 76
     },
     {
       "title": "Campus Rewards | security and accounting keeps store pause separate from token transfers and administrative controls",
       "state": "passed",
-      "durationMs": 53
+      "durationMs": 49
     },
     {
       "title": "Campus Rewards | security and accounting allows approval while the token is paused but blocks spending and unauthorized resume",
       "state": "passed",
-      "durationMs": 76
+      "durationMs": 54
     },
     {
       "title": "Campus Rewards | security and accounting validates withdrawals and distinguishes store pause from token pause",
       "state": "passed",
-      "durationMs": 60
+      "durationMs": 68
     }
   ]
 }

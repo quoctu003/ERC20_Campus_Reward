@@ -6,7 +6,7 @@
   "deployBlock": 1,
   "rpcUrl": "http://127.0.0.1:7545",
   "createdAt": "2026-11-29T05:01:45.390Z",
-  "verifiedAt": "2026-12-01T02:49:44.155Z",
+  "verifiedAt": "2026-12-01T02:58:55.130Z",
   "network": "ganache",
   "client": "Ganache/v7.7.3/EthereumJS TestRPC/v7.7.3/ethereum-js",
   "verifiedBlock": 43,

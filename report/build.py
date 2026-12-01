@@ -1,7 +1,4 @@
-"""Build the compact submission from checked-in, measured evidence.
-
-Install report/requirements.txt first. No Word automation or network is needed.
-"""
+"""Build the PDF and Word report from results/."""
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from hashlib import sha256
@@ -77,13 +74,13 @@ def h(blocks, text): blocks.append(("heading", text))
 def small(blocks, text): blocks.append(("small", text))
 def table(blocks, headers, rows, widths): blocks.append(("table", (headers, rows, widths)))
 
-b = page("Campus rewards,\nbuilt on ERC-20")
+b = page("ERC-20 Campus Token\nand Reward Program")
 small(b, "DS441 · PROJECT 2 · TEAM 9 · TECHNICAL REPORT")
 table(b, ["Team member", "Student ID"], [["Đỗ Quốc Tú", "30219034289"], ["Nguyễn Văn Phi", "30211427959"]], [0.63, 0.37])
 h(b, "1. Purpose and scope")
 p(b, "The campus reward program turns attendance and achievements into Campus Reward Tokens (CRT). An authorized university account issues points, students transfer them between wallets, and a store accepts them for listed rewards. The blockchain records balances, stock changes and payments so that each completed action can be traced to a transaction.")
 p(b, "The implementation separates the currency from the catalog. CampusToken provides the ERC-20 ledger, a 1,000,000 CRT supply cap and emergency pause controls. RewardStore maintains item prices and quantities, collects approved CRT and records orders. Redemption transfers existing tokens to the store; it does not burn them or reduce total supply.")
-h(b, "Assignment coverage")
+h(b, "System overview")
 table(b, ["Requirement", "Implementation and evidence"], [
     ["Solidity and local deployment", "Solidity 0.8.24; Hardhat deployment to Ganache; verified creation receipts and runtime bytecode."],
     ["Campus reward functions", "Role-restricted rewards; ERC-20 transfers; approve and redeem; capped supply and two pause controls."],
@@ -92,8 +89,8 @@ table(b, ["Requirement", "Implementation and evidence"], [
     ["Web application", "English HTML/CSS/JS interface, ethers.js and MetaMask; overview, store, activity and administration."],
     ["Gas analysis and delivery", "Measured Ganache receipts, a controlled quantity-batching comparison, reproducible setup instructions in README.md."]
 ], [0.31, 0.69])
-h(b, "Implementation baseline")
-p(b, "The project pins OpenZeppelin Contracts 5.0.2, ethers.js 6.14.0 and Hardhat 2.28.0. Solidity targets the Paris EVM with the optimizer enabled for 200 runs. The recorded deployment uses Ganache 7.7.3, chain ID 1337. Verification was run with Node.js " + tests["nodeVersion"] + ". Frontend dependencies are served locally, so the prepared demo has no CDN dependency.")
+h(b, "Development environment")
+p(b, "The project uses OpenZeppelin Contracts 5.0.2, ethers.js 6.14.0 and Hardhat 2.28.0. Solidity targets the Paris EVM with the optimizer enabled for 200 runs. The deployment runs on Ganache 7.7.3, chain ID 1337. Tests were run with Node.js " + tests["nodeVersion"] + ". The web server serves frontend dependencies locally.")
 small(b, "Repository: https://github.com/quoctu003/ERC20_Campus_Reward")
 
 b = page("Design and contract relationships")
@@ -105,7 +102,7 @@ table(b, ["Contract", "Responsibilities and stored state"], [
     ["RewardStore", "Item mapping: name, price, stock, active. Sequential item and order IDs. STORE_MANAGER_ROLE manages catalog and treasury; PAUSER_ROLE controls store pause."],
     ["Both contracts", "DEFAULT_ADMIN_ROLE grants and revokes roles. The initial Ganache admin receives all initial roles; delegated roles remain independent."]
 ], [0.25, 0.75])
-h(b, "A complete reward cycle")
+h(b, "Reward and redemption flow")
 p(b, "The administrator calls issueReward(student, amount, reason). The token validates the recipient, amount and reason, then mints within the cap. A student can use transfer(recipient, amount) directly. For a store purchase, the student first authorizes a spending allowance with approve(store, amount), then calls redeem(itemId, quantity). The store checks availability and stock, computes price × quantity, updates stock and transfers the payment. A failed payment reverts the whole transaction, including stock changes.")
 p(b, "Token values use 18 decimal places: 10 CRT is stored as 10 × 10¹⁸ base units. The frontend uses ethers.parseUnits and BigInt for amounts instead of floating-point arithmetic. Product quantities are positive integers. The cap is enforced in the token's shared _update path, so the reward function cannot bypass it.")
 h(b, "Events as the audit trail")
@@ -122,12 +119,12 @@ table(b, ["Pause control", "Precisely what it blocks"], [
 h(b, "Transaction review and wallet changes")
 p(b, "The interface shows the signing address, recipient or item, quantity and amount before requesting a signature. If allowance is insufficient, it asks for the exact current order total, waits for approval, and then requests redemption. Existing sufficient allowance is reused. Cancelling redemption after approval leaves the allowance in place; the student can revoke it from Overview.")
 p(b, "Account and network changes clear cached permissions. Before each write, the app checks the active address and chain. It also rechecks price, stock, funds and pause state before redemption, including after approval. This prevents the second step from being sent for a newly selected wallet. Confirmed receipts show the actual gas used and transaction fee in test ETH.")
-h(b, "Trust boundaries and remaining limitations")
+h(b, "Limitations")
 p(b, "The university still decides whether an attendance claim is valid. There is no on-chain student registry or duplicate-reward identifier, so an authorized rewarder can issue points repeatedly to any nonzero address. Reward reasons are public on the chain; they should not contain sensitive student information. Physical collection, refunds and dispute handling remain outside the contracts.")
 p(b, "A manager may change a price before a pending redemption executes. The interface detects changes before submission, but redeem does not accept a maximum total or deadline. A remaining or previously larger allowance may therefore permit a higher execution price. A future version should bind an order to a maximum payment and deadline. Administrative key compromise remains a risk; production operation would also need stronger governance, monitoring and independent review.")
 
-b = page("Testing and deployment evidence")
-h(b, "4. Reproducible validation")
+b = page("Testing and deployment")
+h(b, "4. Test results")
 p(b, f"The recorded run passed {N}/{N} Solidity tests on the isolated Hardhat test network, with no failures or skipped tests. These cover the main reward cycle, role delegation and revocation, catalog updates, treasury transfers, event arguments and accounting invariants. Separate Node tests passed {U}/{U} cases for exact amounts, addresses, quantities and purchase validation.")
 table(b, ["Failure case", "Assertion checked"], [
     ["Unauthorized mint / role escalation", "AccessControl rejection; a student cannot grant their own authority."],
