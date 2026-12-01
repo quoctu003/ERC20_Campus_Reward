@@ -6,15 +6,15 @@
   "deployBlock": 1,
   "rpcUrl": "http://127.0.0.1:7545",
   "createdAt": "2026-11-29T05:01:45.390Z",
-  "verifiedAt": "2026-11-29T06:43:26.096Z",
+  "verifiedAt": "2026-12-01T02:49:44.155Z",
   "network": "ganache",
   "client": "Ganache/v7.7.3/EthereumJS TestRPC/v7.7.3/ethereum-js",
-  "verifiedBlock": 39,
+  "verifiedBlock": 43,
   "tokenName": "Campus Reward Token",
   "symbol": "CRT",
   "decimals": 18,
   "capCRT": "1000000.0",
-  "totalSupplyCRT": "200.0",
+  "totalSupplyCRT": "400.0",
   "tokenPaused": false,
   "storePaused": false,
   "accounts": [
@@ -27,23 +27,23 @@
     {
       "ganacheIndex": 1,
       "address": "0x52284A5ccd2c7Fc9d6a69757A2DA59b996B2f650",
-      "balanceCRT": "0.0",
+      "balanceCRT": "90.0",
       "isRewarder": false
     },
     {
       "ganacheIndex": 2,
       "address": "0xF21EEbA243FFA0d2E1822aDCCfFF9B244a595AF6",
-      "balanceCRT": "190.0",
+      "balanceCRT": "290.0",
       "isRewarder": false
     }
   ],
-  "storeBalanceCRT": "10.0",
+  "storeBalanceCRT": "20.0",
   "items": [
     {
       "id": 1,
       "name": "Notebook",
       "priceCRT": "10.0",
-      "stock": "29",
+      "stock": "28",
       "active": true
     },
     {
@@ -68,7 +68,7 @@
       "active": true
     }
   ],
-  "nextOrderId": "2",
+  "nextOrderId": "3",
   "deploymentTransactions": [
     {
       "contract": "CampusToken",
