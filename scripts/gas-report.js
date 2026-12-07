@@ -62,8 +62,8 @@ async function main() {
   await measure("Pause store", store.pauseStore());
   await measure("Unpause store", store.unpauseStore());
 
-  // Two independent fixtures start with identical balances, allowance and stock.
-  // Never reset or revert the user's Ganache chain to measure this comparison.
+  // Deploy two separate fixtures with identical starting balances, allowance and stock
+  // so the saved demo contracts remain untouched.
   async function fixture() {
     const t = await ethers.deployContract("CampusToken", [admin.address]);
     await t.waitForDeployment();
@@ -127,7 +127,6 @@ async function main() {
   fs.writeFileSync(path.join(folder, "gas-report.json"), JSON.stringify(data, null, 2) + "\n");
   console.table(rows.map(({ operation, gasUsed }) => ({ operation, gasUsed })));
   console.log("Saved:", path.join(folder, "gas-report.json"));
-  console.log("Include measured values in the report only after running this script.");
 }
 
 main().catch((error) => {

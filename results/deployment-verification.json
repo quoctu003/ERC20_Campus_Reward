@@ -147,5 +147,5 @@
     "contracts/CampusToken.sol": "b14bbe209c211c0c38fcd6ddbb59f0539bec708f6069ead1e48ccbac29a542ff",
     "contracts/RewardStore.sol": "126f838b951d4a3b0132d023a3174d430f118bd34f5dded42adb9da53101b0e2"
   },
-  "note": "State fields are read at verifiedBlock. Read-only verification; no transactions submitted. Ganache resets invalidate this historical evidence."
+  "note": "State fields are read at verifiedBlock. Read-only check; no transactions submitted."
 }

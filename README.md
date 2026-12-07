@@ -91,9 +91,7 @@ Contract and browser tests use isolated Hardhat networks. Browser checks require
 
 In the recorded comparison, one `redeem(1, 2)` used **87,741 gas**, while two `redeem(1, 1)` calls used **158,382 gas**: **44.6% saved**. Both produce the same balances and stock; the batch creates one order instead of two. Setup costs are excluded. Gas varies with inputs and storage state.
 
-The Word report covers design, the contract diagram, security, tests and gas analysis. Edit it directly in Word and keep the final report within the required 4–6 pages.
-
-The course also requires a **10-minute live demonstration on Ganache**.
+The Word report and presentation deck in `report/` cover the contract architecture, security controls, test coverage and gas analysis.
 
 ## Troubleshooting
 

@@ -15,8 +15,8 @@ if (process.argv.includes("--ui")) {
   process.stderr.write(result.stderr || "");
   const count = (key) => Number(result.stdout?.match(new RegExp(`# ${key} (\\d+)`))?.[1] || 0);
   const file = path.join(folder, "frontend-tests.json");
-  const evidence = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
-  evidence.unit = {
+  const summary = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+  summary.unit = {
     generatedAt: new Date().toISOString(),
     nodeVersion: process.version,
     tests: count("tests"),
@@ -25,12 +25,12 @@ if (process.argv.includes("--ui")) {
     exitCode: result.status,
     output: result.stdout || result.error?.message,
   };
-  fs.writeFileSync(file, JSON.stringify(evidence, null, 2) + "\n");
+  fs.writeFileSync(file, JSON.stringify(summary, null, 2) + "\n");
   process.exitCode = result.status ?? 1;
 } else {
   const hre = require("hardhat");
   const { Spec } = require("mocha").reporters;
-  class EvidenceReporter extends Spec {
+  class JsonTestReporter extends Spec {
     constructor(runner, options) {
       super(runner, options);
       const tests = [];
@@ -58,7 +58,7 @@ if (process.argv.includes("--ui")) {
       });
     }
   }
-  hre.config.mocha.reporter = EvidenceReporter;
+  hre.config.mocha.reporter = JsonTestReporter;
   hre
     .run("test")
     .then((failures) => {

@@ -21,4 +21,3 @@ frontend/deployment.previous.json
 report/previews/
 report/*.build.*
 __pycache__/
-# Keep measured gas reports and test results as submission evidence.

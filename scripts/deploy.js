@@ -5,7 +5,7 @@ const { ethers, artifacts, network } = hre;
 
 async function main() {
   if (network.name !== "ganache") {
-    throw new Error("Use --network ganache (required by the course).");
+    throw new Error("Use --network ganache.");
   }
   const [admin] = await ethers.getSigners();
   if (!admin) throw new Error("No unlocked Ganache accounts. Start Ganache Desktop.");

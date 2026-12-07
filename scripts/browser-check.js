@@ -467,11 +467,11 @@ async function main() {
   await check("Browser reports no unhandled JavaScript exceptions", async () =>
     assertions.deepEqual(browserErrors, []),
   );
-  const evidenceFile = path.join(root, "results/frontend-tests.json");
-  const evidence = fs.existsSync(evidenceFile)
-    ? JSON.parse(fs.readFileSync(evidenceFile, "utf8"))
+  const reportFile = path.join(root, "results/frontend-tests.json");
+  const summary = fs.existsSync(reportFile)
+    ? JSON.parse(fs.readFileSync(reportFile, "utf8"))
     : {};
-  evidence.browser = {
+  summary.browser = {
     generatedAt: new Date().toISOString(),
     environment: "Chromium headless; separate Hardhat chain 31337; injected EIP-1193 test wallet",
     metaMaskExtensionTested: false,
@@ -479,7 +479,7 @@ async function main() {
     screenshot: "screenshots/overview-desktop.png (isolated test fixture)",
     results,
   };
-  fs.writeFileSync(evidenceFile, JSON.stringify(evidence, null, 2) + "\n");
+  fs.writeFileSync(reportFile, JSON.stringify(summary, null, 2) + "\n");
 }
 main()
   .catch((error) => {

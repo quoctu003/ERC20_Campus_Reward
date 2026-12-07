@@ -78,7 +78,7 @@ async function main() {
   const chainId = Number((await ethers.provider.getNetwork()).chainId);
   if (chainId !== d.chainId) throw new Error("Frontend Chain ID does not match Ganache.");
   const client = await ethers.provider.send("web3_clientVersion", []);
-  if (!/ganache/i.test(client)) throw new Error("This evidence must be collected from Ganache.");
+  if (!/ganache/i.test(client)) throw new Error("Expected a Ganache RPC client.");
   const blockNumber = await ethers.provider.getBlockNumber();
   const opts = { blockTag: blockNumber };
   const token = await ethers.getContractAt("CampusToken", d.tokenAddress);
@@ -159,7 +159,7 @@ async function main() {
       "contracts/CampusToken.sol": sha256("contracts/CampusToken.sol"),
       "contracts/RewardStore.sol": sha256("contracts/RewardStore.sol"),
     },
-    note: "State fields are read at verifiedBlock. Read-only verification; no transactions submitted. Ganache resets invalidate this historical evidence.",
+    note: "State fields are read at verifiedBlock. Read-only check; no transactions submitted.",
   };
   fs.writeFileSync(
     path.join(root, "results/deployment-verification.json"),
