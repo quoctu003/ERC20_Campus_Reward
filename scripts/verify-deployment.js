@@ -17,9 +17,7 @@ async function matchRuntime(name, address, block) {
   const compiled = build.output.contracts[`contracts/${name}.sol`][name].evm.deployedBytecode;
   const actual = await ethers.provider.getCode(address, block);
   if (actual === "0x")
-    throw new Error(
-      `${name} is missing. Open the original saved Ganache workspace before considering a new deployment.`,
-    );
+    throw new Error(`${name} not found at ${address}. Check that the saved Ganache workspace is open.`);
   const mask = (hex) => {
     const bytes = Buffer.from(hex.replace(/^0x/, ""), "hex");
     for (const refs of Object.values(compiled.immutableReferences || {}))
@@ -33,7 +31,6 @@ async function matchRuntime(name, address, block) {
     address,
     matchesCompiledRuntime: true,
     codeHash: ethers.keccak256(actual),
-    immutableValuesCheckedThroughGettersAndConstructor: true,
   };
 }
 
@@ -67,9 +64,7 @@ async function creationReceipt(name, address, args, latest) {
       constructorMatches: true,
     };
   }
-  throw new Error(
-    `Creation receipt not found for ${name}. This verifier expects a direct Hardhat or Remix deployment.`,
-  );
+  throw new Error(`Creation transaction not found for ${name} at ${address}.`);
 }
 
 async function main() {

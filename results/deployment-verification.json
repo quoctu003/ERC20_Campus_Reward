@@ -94,15 +94,13 @@
       "contract": "CampusToken",
       "address": "0xf1FbeCc61f2223C7e78393cB0f6b86f2AC75C86d",
       "matchesCompiledRuntime": true,
-      "codeHash": "0xa2db627c97e9c6a00aedde6bfde7cc742f6ca85f6e13c7a4db0b87d2a07496bd",
-      "immutableValuesCheckedThroughGettersAndConstructor": true
+      "codeHash": "0xa2db627c97e9c6a00aedde6bfde7cc742f6ca85f6e13c7a4db0b87d2a07496bd"
     },
     {
       "contract": "RewardStore",
       "address": "0xfe8e4e19C64099488e78dBc4F1fEF2dCBfAc47e3",
       "matchesCompiledRuntime": true,
-      "codeHash": "0x8a29e8e90e1cefbadf8fdc7bd52b2b593bd0fbb67706a338dec945ce8456faed",
-      "immutableValuesCheckedThroughGettersAndConstructor": true
+      "codeHash": "0x8a29e8e90e1cefbadf8fdc7bd52b2b593bd0fbb67706a338dec945ce8456faed"
     }
   ],
   "roleChecks": [

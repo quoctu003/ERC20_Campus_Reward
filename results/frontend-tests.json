@@ -1,34 +1,33 @@
 {
   "unit": {
-    "generatedAt": "2026-12-07T16:08:56.988Z",
+    "generatedAt": "2026-12-07T16:32:55.730Z",
     "nodeVersion": "v24.16.0",
     "tests": 7,
     "passes": 7,
     "failures": 0,
     "exitCode": 0,
-    "output": "TAP version 13\n# Subtest: CRT inputs preserve exact 18-decimal precision\nok 1 - CRT inputs preserve exact 18-decimal precision\n  ---\n  duration_ms: 3.2912\n  type: 'test'\n  ...\n# Subtest: reject malformed, negative, zero and out-of-range amounts\nok 2 - reject malformed, negative, zero and out-of-range amounts\n  ---\n  duration_ms: 3.6381\n  type: 'test'\n  ...\n# Subtest: quantity validation does not round values through floating point\nok 3 - quantity validation does not round values through floating point\n  ---\n  duration_ms: 0.688\n  type: 'test'\n  ...\n# Subtest: invalid checksum and zero addresses are rejected\nok 4 - invalid checksum and zero addresses are rejected\n  ---\n  duration_ms: 4.3606\n  type: 'test'\n  ...\n# Subtest: formatted token values keep large integers and flag rounded fractions\nok 5 - formatted token values keep large integers and flag rounded fractions\n  ---\n  duration_ms: 1.5235\n  type: 'test'\n  ...\n# Subtest: purchase checks stock before balance and computes the exact total\nok 6 - purchase checks stock before balance and computes the exact total\n  ---\n  duration_ms: 1.1025\n  type: 'test'\n  ...\n# Subtest: paused and hidden orders are blocked before requesting approval\nok 7 - paused and hidden orders are blocked before requesting approval\n  ---\n  duration_ms: 0.3154\n  type: 'test'\n  ...\n1..7\n# tests 7\n# suites 0\n# pass 7\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 375.1352\n"
+    "output": "TAP version 13\n# Subtest: CRT inputs preserve exact 18-decimal precision\nok 1 - CRT inputs preserve exact 18-decimal precision\n  ---\n  duration_ms: 3.3065\n  type: 'test'\n  ...\n# Subtest: reject malformed, negative, zero and out-of-range amounts\nok 2 - reject malformed, negative, zero and out-of-range amounts\n  ---\n  duration_ms: 1.226\n  type: 'test'\n  ...\n# Subtest: quantity validation does not round values through floating point\nok 3 - quantity validation does not round values through floating point\n  ---\n  duration_ms: 0.5807\n  type: 'test'\n  ...\n# Subtest: invalid checksum and zero addresses are rejected\nok 4 - invalid checksum and zero addresses are rejected\n  ---\n  duration_ms: 4.88\n  type: 'test'\n  ...\n# Subtest: formatted token values keep large integers and flag rounded fractions\nok 5 - formatted token values keep large integers and flag rounded fractions\n  ---\n  duration_ms: 1.7697\n  type: 'test'\n  ...\n# Subtest: purchase checks stock before balance and computes the exact total\nok 6 - purchase checks stock before balance and computes the exact total\n  ---\n  duration_ms: 0.9891\n  type: 'test'\n  ...\n# Subtest: paused and hidden orders are blocked before requesting approval\nok 7 - paused and hidden orders are blocked before requesting approval\n  ---\n  duration_ms: 0.3715\n  type: 'test'\n  ...\n1..7\n# tests 7\n# suites 0\n# pass 7\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 548.6864\n"
   },
   "browser": {
-    "generatedAt": "2026-12-07T16:09:14.144Z",
-    "environment": "Chromium headless; separate Hardhat chain 31337; injected EIP-1193 test wallet",
-    "metaMaskExtensionTested": false,
-    "productionDeploymentChanged": false,
-    "screenshot": "screenshots/overview-desktop.png (isolated test fixture)",
+    "generatedAt": "2026-12-07T16:33:11.417Z",
+    "tests": 15,
+    "passes": 15,
+    "failures": 0,
     "results": [
       {
         "name": "Guest gets the current layout and catalog despite cached legacy CSS/JS; signing stays disabled",
         "status": "passed",
-        "durationMs": 99
+        "durationMs": 61
       },
       {
         "name": "Connected admin is identified by contract roles",
         "status": "passed",
-        "durationMs": 9
+        "durationMs": 1
       },
       {
         "name": "Reward review and signed issuance update the student balance",
         "status": "passed",
-        "durationMs": 313
+        "durationMs": 316
       },
       {
         "name": "Account switch removes admin permissions automatically",
@@ -38,47 +37,47 @@
       {
         "name": "Student transfer updates both on-chain balances",
         "status": "passed",
-        "durationMs": 269
+        "durationMs": 272
       },
       {
         "name": "Redeem requests exact approval then records the order",
         "status": "passed",
-        "durationMs": 513
+        "durationMs": 517
       },
       {
         "name": "Receipt dialog exposes actual receipt gas and event details",
         "status": "passed",
-        "durationMs": 159
+        "durationMs": 142
       },
       {
         "name": "Manager can list, restock, reprice and change availability",
         "status": "passed",
-        "durationMs": 1324
+        "durationMs": 1404
       },
       {
         "name": "Treasury withdrawal moves collected CRT",
         "status": "passed",
-        "durationMs": 264
+        "durationMs": 289
       },
       {
         "name": "Pause state disables payments and resume restores them",
         "status": "passed",
-        "durationMs": 531
+        "durationMs": 631
       },
       {
         "name": "Wallet rejection leaves balances unchanged and unlocks the UI",
         "status": "passed",
-        "durationMs": 263
+        "durationMs": 298
       },
       {
         "name": "Changing wallet after approval cannot submit a redemption",
         "status": "passed",
-        "durationMs": 536
+        "durationMs": 584
       },
       {
         "name": "Wrong-chain change clears account and privileged controls",
         "status": "passed",
-        "durationMs": 450
+        "durationMs": 357
       },
       {
         "name": "Mobile store has no page-level horizontal overflow",
@@ -88,7 +87,7 @@
       {
         "name": "Browser reports no unhandled JavaScript exceptions",
         "status": "passed",
-        "durationMs": 0
+        "durationMs": 1
       }
     ]
   }

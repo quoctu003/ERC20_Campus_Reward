@@ -486,7 +486,6 @@ function productArt(index) {
   ];
   const wrapper = el("div", undefined, "product-art");
   wrapper.dataset.kind = index % 4;
-  // Only static, authored SVG is inserted as markup; chain data always uses textContent.
   wrapper.innerHTML = `<svg viewBox="0 0 160 140" aria-hidden="true">${drawings[index % 4]}</svg>`;
   return wrapper;
 }
@@ -901,7 +900,6 @@ async function reviewPurchase(id, quantity) {
         await send(session, "Step 1 of 2 · Approve CRT", () =>
           token.approve(S.config.storeAddress, total),
         );
-      // Never submit a second transaction for a different account after approval.
       await checkQuote();
       return send(session, "Redeem your reward", () => store.redeem(id, quantity));
     },

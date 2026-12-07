@@ -1,4 +1,3 @@
-/* Shared exact-value validation. No wallet or network side effects. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("ethers"));
   else root.CampusCore = factory(root.ethers);
