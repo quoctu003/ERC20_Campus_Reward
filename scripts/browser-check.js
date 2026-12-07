@@ -443,6 +443,11 @@ async function main() {
   await switchAccount(1);
   await evaluate("location.hash='#overview'");
   await ready();
+  const screenshots = path.join(root, "results/screenshots");
+  fs.mkdirSync(screenshots, { recursive: true });
+  await pause(200);
+  const shot = await cdp("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+  fs.writeFileSync(path.join(screenshots, "overview-desktop.png"), Buffer.from(shot.data, "base64"));
   await cdp("Emulation.setDeviceMetricsOverride", {
     width: 390,
     height: 844,

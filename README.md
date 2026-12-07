@@ -11,6 +11,8 @@ An ERC-20 campus reward token and merchandise redemption DApp built on Solidity 
 
 **Project Artifacts:** [Technical Report (Word)](report/Team9_ERC20_Report.docx) · [Presentation Slides (PPTX)](report/Team9_ERC20_Presentation.pptx) · [Contract Test Results](results/test-results.json) · [Gas Benchmarks](results/gas-report.json)
 
+![Campus Rewards](results/screenshots/overview-desktop.png)
+
 ---
 
 ## Project Structure
