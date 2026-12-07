@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, "..");
 const sha256 = (file) =>
   crypto
     .createHash("sha256")
-    .update(fs.readFileSync(path.join(root, file)))
+    .update(fs.readFileSync(path.join(root, file), "utf8").replace(/\r\n/g, "\n"), "utf8")
     .digest("hex");
 
 async function matchRuntime(name, address, block) {

@@ -9,7 +9,7 @@ DS441 · Project 2 · Team 9
 
 A campus points system on Ganache. University administrators issue Campus Reward Tokens (CRT) for attendance and achievements. Students transfer points and spend them on listed items. Supply is capped at **1,000,000 CRT**.
 
-[Report (Word)](report/Team9_ERC20_Report.docx) · [Test results](results/test-results.json) · [Gas measurements](results/gas-report.json)
+[Report (Word)](report/Team9_ERC20_Report.docx) · [Presentation (10 slides)](report/Team9_ERC20_Presentation.pptx) · [Test results](results/test-results.json) · [Gas measurements](results/gas-report.json)
 
 ![Campus Rewards](results/screenshots/overview-desktop.png)
 
@@ -65,7 +65,7 @@ To stop, wait for pending transactions, press `Ctrl+C` in the website terminal a
 | `frontend/` | Overview, Reward store, Activity and Administration; ethers.js and MetaMask |
 | `test/` and `scripts/` | Contract tests, frontend checks, deployment and local tooling |
 | `results/` | Test results, deployment verification and measured gas |
-| `report/` | One editable Word report |
+| `report/` | Editable Word report and 10-slide presentation deck |
 
 The contracts use Solidity **0.8.24**, OpenZeppelin **5.0.2** and Hardhat **2.28.0**, targeting the Paris EVM. The frontend uses ethers.js **6.14.0**. Administrative changes emit events and require contract roles.
 

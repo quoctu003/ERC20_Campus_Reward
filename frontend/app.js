@@ -17,6 +17,7 @@ const S = {
   events: [],
   itemLimit: 12,
   oldestBlock: null,
+  lastEventBlock: null,
   latestBlock: 0,
   supply: 0n,
   cap: 0n,
@@ -332,6 +333,7 @@ async function openNetwork() {
     S.cap = cap;
     S.events = [];
     S.oldestBlock = null;
+    S.lastEventBlock = null;
     S.online = true;
     await refresh();
     if (!S.online) return;
