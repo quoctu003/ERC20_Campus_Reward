@@ -1,6 +1,7 @@
 /* Real Chromium + isolated Hardhat chain. An EIP-1193 test wallet replaces MetaMask
    only inside the test browser via CDP. Never changes frontend/deployment.json. */
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const http = require("node:http");
 const { spawn, spawnSync } = require("node:child_process");
@@ -10,7 +11,7 @@ const rpc = "http://127.0.0.1:18546";
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const results = [];
 let chain, browser, server, provider, socket;
-const folder = path.join(root, ".local-validation", `browser-${Date.now()}`);
+const folder = path.join(os.tmpdir(), `campus-rewards-browser-${Date.now()}`);
 const assertions = require("node:assert/strict");
 async function until(fn, timeout = 20000) {
   const start = Date.now();
@@ -495,4 +496,7 @@ main()
       server.closeAllConnections();
       await new Promise((resolve) => server.close(resolve));
     }
+    try {
+      fs.rmSync(folder, { recursive: true, force: true });
+    } catch {}
   });
